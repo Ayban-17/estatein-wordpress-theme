@@ -118,8 +118,3 @@ require ESTATEIN_DIR . '/inc/template-helpers.php';
 require ESTATEIN_DIR . '/inc/post-types.php';
 require ESTATEIN_DIR . '/inc/acf-fields.php';
 require ESTATEIN_DIR . '/inc/contact-form.php';
-
-/**
- * Fallback theme content (properties, testimonials, FAQs) so the site renders
- * meaningfully even before the client adds real data. See inc/template-helpers.php.
- */

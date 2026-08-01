@@ -2,20 +2,15 @@
 /**
  * Template Name: Contact Page
  *
- * A contact page with company details and an accessible, secure contact form.
- *
- * @package Estatein
+ * Contact page: company details plus an accessible, nonce-protected form.
  */
 
 get_header();
 
 $status = isset( $_GET['contact'] ) ? sanitize_key( $_GET['contact'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only status flag.
-?>
 
-<?php
-get_template_part(
-	'template-parts/page-hero',
-	null,
+estatein_component(
+	'hero/page',
 	array(
 		'title'    => __( 'Get In Touch With Us', 'estatein' ),
 		'subtitle' => __( 'Ready to take the next step? Whether you have questions, need assistance, or are looking to buy or sell, our team is here to help.', 'estatein' ),
@@ -75,13 +70,18 @@ get_template_part(
 					<textarea id="cf-message" name="message" rows="5" required></textarea>
 				</div>
 
-				<!-- Honeypot: hidden from users, catches bots. -->
+				<?php // Honeypot: hidden from users, catches bots. ?>
 				<div class="field field--hp" aria-hidden="true">
 					<label for="cf-website"><?php esc_html_e( 'Website', 'estatein' ); ?></label>
 					<input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
 				</div>
 
-				<button type="submit" class="btn btn--primary"><?php esc_html_e( 'Send Your Message', 'estatein' ); ?></button>
+				<?php
+				estatein_component(
+					'button/button',
+					array( 'label' => __( 'Send Your Message', 'estatein' ) )
+				);
+				?>
 			</form>
 		</div>
 	</div>

@@ -12,6 +12,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Render a component from /components with its argument array.
+ *
+ * @param string $slug Component slug relative to /components, e.g. 'card/property'.
+ * @param array  $args Component arguments.
+ */
+function estatein_component( $slug, $args = array() ) {
+	get_template_part( 'components/' . $slug, null, (array) $args );
+}
+
+/**
+ * The filtered post content as a string, matching what the_content() prints.
+ *
+ * @return string
+ */
+function estatein_content_html() {
+	return str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) );
+}
+
+/**
  * Output an inline SVG icon by name. Inlining avoids extra HTTP requests and
  * lets icons inherit `currentColor`.
  *

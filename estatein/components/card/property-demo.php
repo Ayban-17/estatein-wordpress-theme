@@ -1,9 +1,5 @@
 <?php
-/**
- * Property card for demo/fallback data (array passed via get_template_part args).
- *
- * @package Estatein
- */
+/** Property card rendered from a demo-content array. Args: property. */
 
 $p = isset( $args['property'] ) ? $args['property'] : array();
 if ( empty( $p ) ) {
@@ -27,7 +23,16 @@ if ( empty( $p ) ) {
 				<small><?php esc_html_e( 'Price', 'estatein' ); ?></small>
 				<strong><?php echo esc_html( $p['price'] ); ?></strong>
 			</div>
-			<a class="btn btn--primary btn--sm" href="<?php echo esc_url( home_url( '/properties/' ) ); ?>"><?php esc_html_e( 'View Details', 'estatein' ); ?></a>
+			<?php
+			estatein_component(
+				'button/button',
+				array(
+					'label'     => __( 'View Details', 'estatein' ),
+					'url'       => home_url( '/properties/' ),
+					'modifiers' => array( 'sm' ),
+				)
+			);
+			?>
 		</div>
 	</div>
 </article>

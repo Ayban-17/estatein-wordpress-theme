@@ -1,9 +1,5 @@
 <?php
-/**
- * Property card for a real Property post (used inside The Loop).
- *
- * @package Estatein
- */
+/** Property card for a real Property post; expects the current post in The Loop. */
 
 $beds  = estatein_field( 'bedrooms', get_the_ID() );
 $baths = estatein_field( 'bathrooms', get_the_ID() );
@@ -35,7 +31,16 @@ $price = estatein_field( 'price', get_the_ID() );
 				<small><?php esc_html_e( 'Price', 'estatein' ); ?></small>
 				<strong><?php echo esc_html( $price ? $price : __( 'On request', 'estatein' ) ); ?></strong>
 			</div>
-			<a class="btn btn--primary btn--sm" href="<?php the_permalink(); ?>"><?php esc_html_e( 'View Details', 'estatein' ); ?></a>
+			<?php
+			estatein_component(
+				'button/button',
+				array(
+					'label'     => __( 'View Details', 'estatein' ),
+					'url'       => get_permalink(),
+					'modifiers' => array( 'sm' ),
+				)
+			);
+			?>
 		</div>
 	</div>
 </article>

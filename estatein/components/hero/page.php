@@ -1,10 +1,5 @@
 <?php
-/**
- * Reusable inner-page hero (title + subtitle band).
- *
- * @param array $args { 'title' => string, 'subtitle' => string }
- * @package Estatein
- */
+/** Inner-page hero band. Args: title, subtitle. */
 
 $title    = isset( $args['title'] ) ? $args['title'] : get_the_title();
 $subtitle = isset( $args['subtitle'] ) ? $args['subtitle'] : '';
