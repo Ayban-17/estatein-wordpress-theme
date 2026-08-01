@@ -34,6 +34,7 @@ function estatein_handle_enquiry_form() {
 		'contact_method'     => __( 'Preferred Contact Method', 'estatein' ),
 		'contact_phone'      => __( 'Contact Phone', 'estatein' ),
 		'contact_email'      => __( 'Contact Email', 'estatein' ),
+		'selected_property'  => __( 'Selected Property', 'estatein' ),
 	);
 
 	$values = array();
