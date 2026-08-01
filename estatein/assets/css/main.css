@@ -46,7 +46,10 @@ body {
 	color: var(--c-text);
 	background: var(--c-bg);
 	-webkit-font-smoothing: antialiased;
+	/* `clip` contains overflow without turning body into a scroll container,
+	   which would otherwise break window scrolling and sticky positioning. */
 	overflow-x: hidden;
+	overflow-x: clip;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -542,13 +545,18 @@ button { font-family: inherit; cursor: pointer; }
 .ccard__quote p { margin: 0; font-size: .92rem; }
 
 /* Carousel counter + arrows (Our Valued Clients) */
+/* Mobile puts an arrow at each end with the counter centred; `display: contents`
+   lets the two buttons become direct flex children so they can be split. */
 .carousel-nav {
 	display: flex; align-items: center; justify-content: space-between;
 	gap: 1rem; margin-top: 2rem;
 }
+.carousel-nav__btns { display: contents; }
+.carousel-nav__btn--prev { order: 1; }
+.carousel-nav__count { order: 2; }
+.carousel-nav__btn--next { order: 3; }
 .carousel-nav__count { color: var(--c-muted); font-size: .9rem; }
 .carousel-nav__count b { color: #fff; font-weight: 600; }
-.carousel-nav__btns { display: flex; gap: .5rem; }
 .carousel-nav__btn {
 	display: grid; place-items: center; width: 44px; height: 44px;
 	border: 1px solid var(--c-border-2); border-radius: 50%;
@@ -558,6 +566,117 @@ button { font-family: inherit; cursor: pointer; }
 .carousel-nav__btn svg { width: 18px; height: 18px; }
 .carousel-nav__btn--prev svg { transform: rotate(180deg); }
 
+/* =========================================== 15c. PROPERTIES PAGE ========= */
+
+.pheader { position: relative; overflow: hidden; padding-block: clamp(40px, 7vw, 80px) 0; }
+.pheader::before { content: ''; position: absolute; inset: 0; background: var(--purple-glow); opacity: .35; pointer-events: none; }
+.pheader .container { position: relative; }
+.pheader__title { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; }
+.pheader__lead { color: var(--c-muted); max-width: 85ch; }
+
+/* Search + filters */
+.psearch { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.psearch__bar {
+	display: flex; align-items: center; gap: .5rem;
+	background: var(--c-surface); border: 1px solid var(--c-border);
+	border-radius: var(--radius); padding: .4rem .4rem .4rem 1rem;
+	max-width: 620px; margin-inline: auto;
+}
+.psearch__bar input {
+	flex: 1; min-width: 0; background: none; border: 0; color: #fff;
+	font: inherit; padding: .6rem 0;
+}
+.psearch__bar input:focus { outline: none; }
+.psearch__bar input::placeholder { color: var(--c-muted-2); }
+.psearch__submit { flex: none; padding-inline: 1rem; }
+.psearch__submit svg { width: 18px; height: 18px; }
+.psearch__submit-label { display: none; }
+
+.psearch__filters {
+	display: grid; grid-template-columns: 1fr; gap: .75rem;
+	margin-top: 1rem; padding: 1rem;
+	background: var(--c-surface); border: 1px solid var(--c-border);
+	border-radius: var(--radius-lg);
+}
+.psearch__filter {
+	position: relative; display: flex; align-items: center; gap: .6rem;
+	background: var(--c-bg-2); border: 1px solid var(--c-border-2);
+	border-radius: var(--radius); padding: 0 .9rem;
+}
+.psearch__filter-icon { display: inline-flex; color: var(--c-purple-100); flex: none; }
+.psearch__filter-icon svg { width: 18px; height: 18px; }
+.psearch__filter select {
+	flex: 1; min-width: 0; appearance: none;
+	background: none; border: 0; color: #fff; font: inherit;
+	padding: .85rem 1.5rem .85rem 0; cursor: pointer;
+}
+.psearch__filter select:focus { outline: none; }
+.psearch__filter select option { background: var(--c-bg-2); color: #fff; }
+/* Chevron drawn in CSS so no icon font or image is needed. */
+.psearch__filter::after {
+	content: ''; position: absolute; right: 1rem; width: 7px; height: 7px;
+	border-right: 2px solid var(--c-muted); border-bottom: 2px solid var(--c-muted);
+	transform: translateY(-2px) rotate(45deg); pointer-events: none;
+}
+
+/* Listing card variant */
+.pcard--listing .pcard__body { gap: .75rem; }
+.pcard__cat {
+	align-self: flex-start; margin: 0;
+	padding: .5rem .9rem; font-size: .78rem; color: var(--c-muted);
+	background: var(--c-bg-2); border: 1px solid var(--c-border);
+	border-radius: var(--radius-pill);
+}
+.pcard__more { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.pcard__more:hover { color: var(--c-purple-100); }
+.pcard--listing .pcard__foot { border-top: 0; padding-top: .25rem; }
+
+/* Enquiry form */
+.enquiry {
+	background: var(--c-surface); border: 1px solid var(--c-border);
+	border-radius: var(--radius-lg); padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.enquiry__grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+.enquiry__form .field select {
+	width: 100%; appearance: none;
+	background: var(--c-bg-2); border: 1px solid var(--c-border-2);
+	border-radius: var(--radius); color: #fff; font: inherit;
+	padding: .85rem 2.25rem .85rem 1rem; cursor: pointer;
+}
+.enquiry__form .field select:focus { border-color: var(--c-purple); outline: none; }
+.enquiry__form .field select option { background: var(--c-bg-2); }
+.enquiry__form .field input::placeholder,
+.enquiry__form .field textarea::placeholder { color: var(--c-muted-2); }
+
+.enquiry__contact { border: 0; padding: 0; margin: 0; min-width: 0; }
+.enquiry__contact legend { padding: 0; font-size: .9rem; font-weight: 500; margin-bottom: .4rem; }
+.enquiry__contact-row { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.radio-field {
+	display: flex; align-items: center; gap: .6rem;
+	background: var(--c-bg-2); border: 1px solid var(--c-border-2);
+	border-radius: var(--radius); padding: 0 1rem;
+}
+.radio-field__icon { display: inline-flex; color: var(--c-muted); flex: none; }
+.radio-field__icon svg { width: 18px; height: 18px; }
+.radio-field input[type="tel"],
+.radio-field input[type="email"] {
+	flex: 1; min-width: 0; background: none; border: 0; color: #fff;
+	font: inherit; padding: .85rem 0;
+}
+.radio-field input[type="tel"]:focus,
+.radio-field input[type="email"]:focus { outline: none; }
+.radio-field input[type="radio"] { flex: none; accent-color: var(--c-purple); width: 16px; height: 16px; }
+
+.enquiry__foot {
+	display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem;
+	margin-top: 1.5rem;
+}
+.enquiry__foot .btn { justify-content: center; }
+.checkbox { display: flex; align-items: flex-start; gap: .6rem; font-size: .88rem; color: var(--c-muted); }
+.checkbox input { margin-top: .2rem; accent-color: var(--c-purple); width: 16px; height: 16px; flex: none; }
+.checkbox a { color: var(--c-muted); text-decoration: underline; text-underline-offset: 3px; }
+.checkbox a:hover { color: #fff; }
+
 /* ==================================================== 16. RESPONSIVE ======= */
 @media (min-width: 640px) {
 	.field-row { grid-template-columns: 1fr 1fr; }
@@ -566,6 +685,12 @@ button { font-family: inherit; cursor: pointer; }
 	.values__grid { grid-template-columns: repeat(2, 1fr); }
 	.stats { grid-template-columns: repeat(3, 1fr); }
 	.stats__item:nth-child(3):last-child { grid-column: auto; }
+	.enquiry__grid { grid-template-columns: repeat(2, 1fr); }
+	.enquiry__budget, .enquiry__contact, .enquiry__message { grid-column: 1 / -1; }
+	.enquiry__contact-row { grid-template-columns: 1fr 1fr; }
+	.enquiry__foot { flex-direction: row; align-items: center; justify-content: space-between; }
+	.enquiry__foot .btn { width: auto; }
+	.psearch__submit-label { display: inline; }
 }
 
 @media (min-width: 768px) {
@@ -587,6 +712,16 @@ button { font-family: inherit; cursor: pointer; }
 	.site-footer__bottom { flex-direction: row; justify-content: space-between; text-align: left; }
 	.site-footer__legal { justify-content: flex-start; }
 	.cta-band__inner { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+	.psearch__filters { grid-template-columns: repeat(5, 1fr); }
+	.enquiry__grid { grid-template-columns: repeat(4, 1fr); }
+	.enquiry__budget { grid-column: span 2; }
+	.enquiry__contact { grid-column: span 2; }
+	.enquiry__message { grid-column: 1 / -1; }
+
+	/* Desktop returns the counter to the left with both arrows on the right. */
+	.carousel-nav__btns { display: flex; gap: .5rem; order: 3; }
+	.carousel-nav__count { order: 1; }
 	.ccard__head { flex-direction: row; align-items: flex-start; justify-content: space-between; }
 	.ccard__head .btn { width: auto; }
 }

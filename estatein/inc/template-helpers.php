@@ -56,6 +56,10 @@ function estatein_icon( $name ) {
 		'medal'    => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="15" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5 6 3h12l-2.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
 		'users'    => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M3 20a6 6 0 0 1 12 0M16.5 5.3a3.2 3.2 0 0 1 0 5.9M18 20a5.5 5.5 0 0 0-2-4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
 		'heart'    => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 2.7c0 4.9-7 9.3-7 9.3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+		'search'   => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+		'wallet'   => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M16.5 14.5h1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+		'box'      => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 7.5 12 12m0 0 8.5-4.5M12 12v9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+		'calendar' => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
 		'facebook' => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg>',
 		'linkedin' => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8H4v12h2.9V8ZM5.4 3.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM20 13.4c0-3.2-1.9-4.7-4-4.7-1.6 0-2.4.9-2.8 1.5V8H10.3v12h2.9v-6.3c0-1.4.9-2.1 1.9-2.1 1 0 1.9.6 1.9 2V20H20v-6.6Z"/></svg>',
 		'youtube'  => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.7-1.8C18.3 5 12 5 12 5s-6.3 0-7.9.5a2.5 2.5 0 0 0-1.7 1.8C2 8.8 2 12 2 12s0 3.2.4 4.7c.2.9.9 1.6 1.7 1.8 1.6.5 7.9.5 7.9.5s6.3 0 7.9-.5a2.5 2.5 0 0 0 1.7-1.8c.4-1.5.4-4.7.4-4.7ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z"/></svg>',
@@ -113,6 +117,35 @@ function estatein_demo_properties() {
 			'baths' => 3,
 			'style' => 'Cottage',
 			'price' => '$775,000',
+		),
+	);
+}
+
+/**
+ * Demo listings for the Properties archive, which shows a category tag
+ * rather than the bed/bath specs used on the homepage.
+ *
+ * @return array
+ */
+function estatein_demo_listings() {
+	return array(
+		array(
+			'title'    => 'Seaside Serenity Villa',
+			'category' => 'Coastal Escapes - Where Waves Beckon',
+			'excerpt'  => 'Wake up to the soothing melody of waves. This beachfront villa offers',
+			'price'    => '$1,250,000',
+		),
+		array(
+			'title'    => 'Metropolitan Haven',
+			'category' => 'Urban Oasis - Life in the Heart of the City',
+			'excerpt'  => 'Immerse yourself in the energy of the city. This modern apartment in the heart',
+			'price'    => '$650,000',
+		),
+		array(
+			'title'    => 'Rustic Retreat Cottage',
+			'category' => 'Countryside Charm - Escape to Nature\'s Embrace',
+			'excerpt'  => 'Find tranquility in the countryside. This charming cottage is nestled amidst rolling hills',
+			'price'    => '$350,000',
 		),
 	);
 }
