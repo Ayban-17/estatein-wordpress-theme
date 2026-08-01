@@ -1,0 +1,21 @@
+/*
+Theme Name: Estatein
+Theme URI: https://github.com/your-username/estatein-wordpress
+Author: Your Name
+Author URI: https://github.com/your-username
+Description: A custom, hand-coded WordPress theme built from the "Estatein" real estate Figma template (dark theme). Features a custom "Property" post type, ACF-ready flexible content, a fully responsive layout, and accessibility/performance best practices. Built as a trial assessment for Growmodo.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.6
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: estatein
+Tags: real-estate, dark, custom-theme, responsive, accessibility-ready
+*/
+
+/*
+ * NOTE: All presentational styles live in /assets/css/main.css (enqueued in functions.php)
+ * so they can be minified/cached separately. This file only carries the required
+ * WordPress theme header above.
+ */

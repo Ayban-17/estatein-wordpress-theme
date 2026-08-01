@@ -1,0 +1,33 @@
+<?php
+/**
+ * Property card for demo/fallback data (array passed via get_template_part args).
+ *
+ * @package Estatein
+ */
+
+$p = isset( $args['property'] ) ? $args['property'] : array();
+if ( empty( $p ) ) {
+	return;
+}
+?>
+<article class="pcard">
+	<span class="pcard__media" aria-hidden="true"><span class="pcard__placeholder"></span></span>
+	<div class="pcard__body">
+		<h3 class="pcard__title"><?php echo esc_html( $p['title'] ); ?></h3>
+		<p class="pcard__desc"><?php echo esc_html( $p['desc'] ); ?></p>
+
+		<ul class="pcard__tags">
+			<li><?php estatein_icon( 'bed' ); ?><?php echo esc_html( $p['beds'] . '-Bedroom' ); ?></li>
+			<li><?php estatein_icon( 'bath' ); ?><?php echo esc_html( $p['baths'] . '-Bathroom' ); ?></li>
+			<li><?php estatein_icon( 'villa' ); ?><?php echo esc_html( $p['style'] ); ?></li>
+		</ul>
+
+		<div class="pcard__foot">
+			<div class="pcard__price">
+				<small><?php esc_html_e( 'Price', 'estatein' ); ?></small>
+				<strong><?php echo esc_html( $p['price'] ); ?></strong>
+			</div>
+			<a class="btn btn--primary btn--sm" href="<?php echo esc_url( home_url( '/properties/' ) ); ?>"><?php esc_html_e( 'View Details', 'estatein' ); ?></a>
+		</div>
+	</div>
+</article>

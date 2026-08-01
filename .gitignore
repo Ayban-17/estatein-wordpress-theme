@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# WordPress runtime (only the theme is versioned)
+wp-config.php
+wp-content/uploads/
+*.log
+
+# Dependencies / build (none required for this theme)
+node_modules/
+vendor/
