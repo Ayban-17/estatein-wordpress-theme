@@ -53,6 +53,19 @@
 			}
 		}
 
+		// Announcement bar stays dismissed for the session only.
+		var topbar = document.querySelector('.topbar');
+		var topbarClose = document.querySelector('.topbar__close');
+		if (topbar && topbarClose) {
+			if (sessionStorage.getItem('estateinTopbar') === 'dismissed') {
+				topbar.classList.add('is-dismissed');
+			}
+			topbarClose.addEventListener('click', function () {
+				topbar.classList.add('is-dismissed');
+				try { sessionStorage.setItem('estateinTopbar', 'dismissed'); } catch (e) {}
+			});
+		}
+
 		// Sticky header subtle elevation once scrolled.
 		var header = document.getElementById('site-header');
 		if (header) {

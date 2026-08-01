@@ -79,12 +79,15 @@
 		</div>
 
 		<div class="site-footer__bottom">
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'All Rights Reserved.', 'estatein' ); ?></p>
+			<p class="site-footer__legal">
+				<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'All Rights Reserved.', 'estatein' ); ?></span>
+				<a href="<?php echo esc_url( home_url( '/terms/' ) ); ?>"><?php esc_html_e( 'Terms & Conditions', 'estatein' ); ?></a>
+			</p>
 			<ul class="social" aria-label="<?php esc_attr_e( 'Social links', 'estatein' ); ?>">
-				<li><a href="#" aria-label="Facebook">Fb</a></li>
-				<li><a href="#" aria-label="LinkedIn">In</a></li>
-				<li><a href="#" aria-label="Twitter">X</a></li>
-				<li><a href="#" aria-label="Instagram">Ig</a></li>
+				<li><a href="#" aria-label="Facebook"><?php estatein_icon( 'facebook' ); ?></a></li>
+				<li><a href="#" aria-label="LinkedIn"><?php estatein_icon( 'linkedin' ); ?></a></li>
+				<li><a href="#" aria-label="Twitter"><?php estatein_icon( 'twitter' ); ?></a></li>
+				<li><a href="#" aria-label="YouTube"><?php estatein_icon( 'youtube' ); ?></a></li>
 			</ul>
 		</div>
 	</div>

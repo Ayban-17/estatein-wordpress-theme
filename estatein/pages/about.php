@@ -163,6 +163,15 @@ get_header();
 			}
 			?>
 		</div>
+		<?php
+		estatein_component(
+			'nav/carousel-nav',
+			array(
+				'current' => 1,
+				'total'   => 10,
+			)
+		);
+		?>
 	</div>
 </section>
 

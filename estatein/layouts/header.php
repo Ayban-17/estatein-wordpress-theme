@@ -17,10 +17,14 @@
 
 <div class="topbar">
 	<div class="container topbar__inner">
-		<p><?php esc_html_e( 'Discover Your Dream Property with Estatein', 'estatein' ); ?></p>
-		<a href="<?php echo esc_url( home_url( '/properties/' ) ); ?>" class="topbar__link">
-			<?php esc_html_e( 'Learn More', 'estatein' ); ?> <?php estatein_icon( 'arrow' ); ?>
-		</a>
+		<p>
+			<span class="topbar__spark" aria-hidden="true"><?php estatein_icon( 'sparkle' ); ?></span>
+			<?php esc_html_e( 'Discover Your Dream Property with Estatein', 'estatein' ); ?>
+			<a href="<?php echo esc_url( home_url( '/properties/' ) ); ?>" class="topbar__link"><?php esc_html_e( 'Learn More', 'estatein' ); ?></a>
+		</p>
+		<button type="button" class="topbar__close" aria-label="<?php esc_attr_e( 'Dismiss announcement', 'estatein' ); ?>">
+			<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+		</button>
 	</div>
 </div>
 
