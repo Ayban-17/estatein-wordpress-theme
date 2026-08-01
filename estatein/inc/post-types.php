@@ -111,6 +111,31 @@ function estatein_register_faq_cpt() {
 add_action( 'init', 'estatein_register_faq_cpt' );
 
 /**
+ * Register the "Team Member" custom post type.
+ */
+function estatein_register_team_cpt() {
+	register_post_type(
+		'team_member',
+		array(
+			'labels'              => array(
+				'name'          => __( 'Team Members', 'estatein' ),
+				'singular_name' => __( 'Team Member', 'estatein' ),
+				'add_new_item'  => __( 'Add New Team Member', 'estatein' ),
+				'menu_name'     => __( 'Team', 'estatein' ),
+			),
+			'public'              => true,
+			'has_archive'         => false,
+			'exclude_from_search' => true,
+			'menu_icon'           => 'dashicons-groups',
+			'menu_position'       => 8,
+			'supports'            => array( 'title', 'editor', 'thumbnail', 'page-attributes' ),
+			'show_in_rest'        => true,
+		)
+	);
+}
+add_action( 'init', 'estatein_register_team_cpt' );
+
+/**
  * Flush rewrite rules on theme activation so /properties/ works immediately.
  */
 function estatein_rewrite_flush() {

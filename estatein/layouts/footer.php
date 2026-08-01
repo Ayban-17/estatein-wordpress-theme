@@ -63,7 +63,8 @@
 						__( 'Home', 'estatein' )       => array( 'Hero Section', 'Features', 'Properties', 'Testimonials', 'FAQ\'s' ),
 						__( 'About Us', 'estatein' )   => array( 'Our Story', 'Our Works', 'How It Works', 'Our Team', 'Our Clients' ),
 						__( 'Properties', 'estatein' ) => array( 'Portfolio', 'Categories' ),
-						__( 'Services', 'estatein' )   => array( 'Valuation Mastery', 'Marketing Magic', 'Negotiation Wizardry', 'Closing Success' ),
+						__( 'Services', 'estatein' )   => array( 'Valuation Mastery', 'Strategic Marketing', 'Negotiation Wizardry', 'Closing Success', 'Property Management' ),
+						__( 'Contact Us', 'estatein' ) => array( 'Contact Form', 'Our Offices' ),
 					);
 					foreach ( $cols as $heading => $items ) {
 						echo '<div class="footer-col"><h4>' . esc_html( $heading ) . '</h4><ul>';

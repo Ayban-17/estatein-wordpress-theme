@@ -118,3 +118,4 @@ require ESTATEIN_DIR . '/inc/template-helpers.php';
 require ESTATEIN_DIR . '/inc/post-types.php';
 require ESTATEIN_DIR . '/inc/acf-fields.php';
 require ESTATEIN_DIR . '/inc/contact-form.php';
+require ESTATEIN_DIR . '/inc/content-about.php';
