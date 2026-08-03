@@ -117,8 +117,8 @@ $selects = array(
 					printf(
 						/* translators: 1: terms link, 2: privacy link. */
 						esc_html__( 'I agree with %1$s and %2$s', 'estatein' ),
-						'<a href="' . esc_url( home_url( '/terms/' ) ) . '">' . esc_html__( 'Terms of Use', 'estatein' ) . '</a>',
-						'<a href="' . esc_url( home_url( '/privacy/' ) ) . '">' . esc_html__( 'Privacy Policy', 'estatein' ) . '</a>'
+						'<a href="' . esc_url( estatein_url( 'terms' ) ) . '">' . esc_html__( 'Terms of Use', 'estatein' ) . '</a>',
+						'<a href="' . esc_url( estatein_url( 'privacy' ) ) . '">' . esc_html__( 'Privacy Policy', 'estatein' ) . '</a>'
 					);
 					?>
 				</span>

@@ -41,6 +41,15 @@ function estatein_required_pages() {
 			'title'    => __( 'Blog', 'estatein' ),
 			'template' => '',
 		),
+		// Linked from the footer and every consent checkbox.
+		'terms'    => array(
+			'title'    => __( 'Terms & Conditions', 'estatein' ),
+			'template' => '',
+		),
+		'privacy'  => array(
+			'title'    => __( 'Privacy Policy', 'estatein' ),
+			'template' => '',
+		),
 	);
 }
 

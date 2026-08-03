@@ -108,7 +108,7 @@
 		<div class="site-footer__bottom">
 			<p class="site-footer__legal">
 				<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'All Rights Reserved.', 'estatein' ); ?></span>
-				<a href="<?php echo esc_url( home_url( '/terms/' ) ); ?>"><?php esc_html_e( 'Terms & Conditions', 'estatein' ); ?></a>
+				<a href="<?php echo esc_url( estatein_url( 'terms' ) ); ?>"><?php esc_html_e( 'Terms & Conditions', 'estatein' ); ?></a>
 			</p>
 			<ul class="social" aria-label="<?php esc_attr_e( 'Social links', 'estatein' ); ?>">
 				<?php foreach ( estatein_social_links() as $icon => $social ) : ?>
