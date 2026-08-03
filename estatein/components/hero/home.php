@@ -29,7 +29,7 @@ $stats = isset( $args['stats'] ) ? (array) $args['stats'] : estatein_stats();
 				);
 				?>
 			</div>
-			<ul class="stats">
+			<ul class="stats stats--boxed">
 				<?php foreach ( $stats as $stat ) : ?>
 					<li class="stats__item">
 						<span class="stats__value"><?php echo esc_html( $stat['value'] ); ?></span>
@@ -38,10 +38,23 @@ $stats = isset( $args['stats'] ) ? (array) $args['stats'] : estatein_stats();
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<div class="hero__media" aria-hidden="true">
-			<div class="hero__card hero__card--1"></div>
-			<div class="hero__card hero__card--2"></div>
-			<div class="hero__glow"></div>
+		<div class="hero__media">
+			<?php
+			// Circular badge that straddles the copy and the image in the design.
+			$badge_text = __( 'Discover Your Dream Property  •  ', 'estatein' );
+			?>
+			<span class="hero__badge" aria-hidden="true">
+				<svg viewBox="0 0 120 120">
+					<defs><path id="hero-badge-arc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+					<text><textPath href="#hero-badge-arc"><?php echo esc_html( str_repeat( $badge_text, 2 ) ); ?></textPath></text>
+				</svg>
+				<span class="hero__badge-arrow"><?php estatein_icon( 'arrow-ne' ); ?></span>
+			</span>
+			<?php if ( ! empty( $args['image'] ) ) : ?>
+				<img class="hero__image" src="<?php echo esc_url( $args['image'] ); ?>" alt="" fetchpriority="high">
+			<?php else : ?>
+				<span class="hero__placeholder" aria-hidden="true"></span>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>

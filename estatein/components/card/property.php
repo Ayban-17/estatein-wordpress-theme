@@ -18,7 +18,10 @@ $price = estatein_field( 'price', get_the_ID() );
 	</a>
 	<div class="pcard__body">
 		<h3 class="pcard__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-		<p class="pcard__desc"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 18 ) ); ?></p>
+		<p class="pcard__desc">
+			<?php echo esc_html( wp_trim_words( get_the_excerpt(), 14 ) ); ?>
+			<a class="pcard__more" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Read More', 'estatein' ); ?></a>
+		</p>
 
 		<ul class="pcard__tags">
 			<?php if ( $beds ) : ?><li><?php estatein_icon( 'bed' ); ?><?php echo esc_html( $beds . '-Bedroom' ); ?></li><?php endif; ?>
@@ -35,7 +38,7 @@ $price = estatein_field( 'price', get_the_ID() );
 			estatein_component(
 				'button/button',
 				array(
-					'label'     => __( 'View Details', 'estatein' ),
+					'label'     => __( 'View Property Details', 'estatein' ),
 					'url'       => get_permalink(),
 					'modifiers' => array( 'sm' ),
 				)

@@ -21,7 +21,7 @@ get_header();
 				)
 			);
 			?>
-			<ul class="stats stats--boxed">
+			<ul class="stats stats--boxed stats--flush">
 				<?php foreach ( estatein_stats() as $stat ) : ?>
 					<li class="stats__item">
 						<span class="stats__value"><?php echo esc_html( $stat['value'] ); ?></span>

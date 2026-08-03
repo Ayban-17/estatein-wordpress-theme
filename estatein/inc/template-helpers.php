@@ -120,16 +120,16 @@ function estatein_demo_properties() {
 			'desc'  => 'A chic and fully-furnished 2-bedroom apartment with panoramic city views.',
 			'beds'  => 2,
 			'baths' => 2,
-			'style' => 'Apartment',
-			'price' => '$650,000',
+			'style' => 'Villa',
+			'price' => '$550,000',
 		),
 		array(
 			'title' => 'Rustic Retreat Cottage',
-			'desc'  => 'An enchanting 3-bedroom cottage nestled in a serene countryside setting.',
+			'desc'  => 'An elegant 3-bedroom, 2.5-bathroom townhouse in a gated community.',
 			'beds'  => 3,
 			'baths' => 3,
-			'style' => 'Cottage',
-			'price' => '$775,000',
+			'style' => 'Villa',
+			'price' => '$550,000',
 		),
 	);
 }
@@ -172,23 +172,23 @@ function estatein_demo_testimonials() {
 	return array(
 		array(
 			'title'  => 'Exceptional Service!',
-			'body'   => 'Our experience with Estatein was outstanding. Their team\'s dedication and professionalism made finding our dream home a breeze.',
+			'body'   => 'Our experience with Estatein was outstanding. Their team\'s dedication and professionalism made finding our dream home a breeze. Highly recommended!',
 			'name'   => 'Wade Warren',
 			'role'   => 'USA, California',
 			'rating' => 5,
 		),
 		array(
 			'title'  => 'Efficient and Reliable',
-			'body'   => 'Estatein provided us with top-notch service. They helped us sell our property quickly and at a great price.',
+			'body'   => 'Estatein provided us with top-notch service. They helped us sell our property quickly and at a great price. We couldn\'t be happier with the results.',
 			'name'   => 'Emelie Thomson',
 			'role'   => 'USA, Florida',
 			'rating' => 5,
 		),
 		array(
 			'title'  => 'Trusted Advisors',
-			'body'   => 'The Estatein team guided us through the entire buying process. Their market knowledge is unmatched.',
-			'name'   => 'John Mves',
-			'role'   => 'USA, Texas',
+			'body'   => 'The Estatein team guided us through the entire buying process. Their knowledge and commitment to our needs were impressive. Thank you for your support!',
+			'name'   => 'John Mans',
+			'role'   => 'USA, Nevada',
 			'rating' => 5,
 		),
 	);

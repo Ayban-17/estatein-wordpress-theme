@@ -6,14 +6,28 @@ get_header();
 estatein_component( 'hero/home' );
 ?>
 
+<section class="stiles">
+	<div class="container stiles__grid">
+		<?php
+		foreach ( estatein_service_tiles() as $tile ) {
+			estatein_component( 'card/service-tile', $tile );
+		}
+		?>
+	</div>
+</section>
+
 <section class="section properties">
 	<div class="container">
-		<header class="section__head">
-			<div>
-				<h2 class="section__title"><?php esc_html_e( 'Featured Properties', 'estatein' ); ?></h2>
-				<p class="section__lead"><?php esc_html_e( 'Explore our handpicked selection of featured properties. Each listing offers a glimpse into exceptional homes and investments available through Estatein.', 'estatein' ); ?></p>
-			</div>
+		<div class="faqs__head">
 			<?php
+			estatein_component(
+				'section/heading',
+				array(
+					'title' => __( 'Featured Properties', 'estatein' ),
+					'lead'  => __( 'Explore our handpicked selection of featured properties. Each listing offers a glimpse into exceptional homes and investments available through Estatein. Click "View Details" for more information.', 'estatein' ),
+				)
+			);
+
 			estatein_component(
 				'button/button',
 				array(
@@ -23,7 +37,7 @@ estatein_component( 'hero/home' );
 				)
 			);
 			?>
-		</header>
+		</div>
 
 		<div class="grid grid--3">
 			<?php
@@ -64,15 +78,41 @@ estatein_component( 'hero/home' );
 			endif;
 			?>
 		</div>
+
+		<?php
+		estatein_component(
+			'nav/carousel-nav',
+			array(
+				'current' => 1,
+				'total'   => 60,
+			)
+		);
+		?>
 	</div>
 </section>
 
 <section class="section testimonials">
 	<div class="container">
-		<header class="section__head section__head--center">
-			<h2 class="section__title"><?php esc_html_e( 'What Our Clients Say', 'estatein' ); ?></h2>
-			<p class="section__lead"><?php esc_html_e( 'Read the success stories and heartfelt testimonials from our valued clients. Discover why they chose Estatein for their real estate needs.', 'estatein' ); ?></p>
-		</header>
+		<div class="faqs__head">
+			<?php
+			estatein_component(
+				'section/heading',
+				array(
+					'title' => __( 'What Our Clients Say', 'estatein' ),
+					'lead'  => __( 'Read the success stories and heartfelt testimonials from our valued clients. Discover why they chose Estatein for their real estate needs.', 'estatein' ),
+				)
+			);
+
+			estatein_component(
+				'button/button',
+				array(
+					'label'   => __( 'View All Testimonials', 'estatein' ),
+					'url'     => home_url( '/about/' ),
+					'variant' => 'outline',
+				)
+			);
+			?>
+		</div>
 
 		<div class="grid grid--3">
 			<?php
@@ -118,17 +158,31 @@ estatein_component( 'hero/home' );
 			endif;
 			?>
 		</div>
+
+		<?php
+		estatein_component(
+			'nav/carousel-nav',
+			array(
+				'current' => 1,
+				'total'   => 10,
+			)
+		);
+		?>
 	</div>
 </section>
 
 <section class="section faq">
 	<div class="container">
-		<header class="section__head">
-			<div>
-				<h2 class="section__title"><?php esc_html_e( 'Frequently Asked Questions', 'estatein' ); ?></h2>
-				<p class="section__lead"><?php esc_html_e( 'Find answers to common questions about Estatein\'s services, property listings, and the buying or selling process.', 'estatein' ); ?></p>
-			</div>
+		<div class="faqs__head">
 			<?php
+			estatein_component(
+				'section/heading',
+				array(
+					'title' => __( 'Frequently Asked Questions', 'estatein' ),
+					'lead'  => __( 'Find answers to common questions about Estatein\'s services, property listings, and the real estate process. We\'re here to provide clarity and assist you every step of the way.', 'estatein' ),
+				)
+			);
+
 			estatein_component(
 				'button/button',
 				array(
@@ -138,9 +192,9 @@ estatein_component( 'hero/home' );
 				)
 			);
 			?>
-		</header>
+		</div>
 
-		<div class="grid grid--3 faq__grid">
+		<div class="grid grid--3">
 			<?php
 			$faq_query = new WP_Query(
 				array(
@@ -153,19 +207,18 @@ estatein_component( 'hero/home' );
 				while ( $faq_query->have_posts() ) :
 					$faq_query->the_post();
 					estatein_component(
-						'faq/item',
+						'card/faq-detail',
 						array(
-							'question'    => get_the_title(),
-							'answer'      => estatein_content_html(),
-							'answer_html' => true,
+							'question' => get_the_title(),
+							'answer'   => wp_strip_all_tags( get_the_excerpt() ),
 						)
 					);
 				endwhile;
 				wp_reset_postdata();
 			else :
-				foreach ( estatein_demo_faqs() as $f ) :
+				foreach ( estatein_property_faqs() as $f ) :
 					estatein_component(
-						'faq/item',
+						'card/faq-detail',
 						array(
 							'question' => $f['q'],
 							'answer'   => $f['a'],
@@ -175,6 +228,16 @@ estatein_component( 'hero/home' );
 			endif;
 			?>
 		</div>
+
+		<?php
+		estatein_component(
+			'nav/carousel-nav',
+			array(
+				'current' => 1,
+				'total'   => 10,
+			)
+		);
+		?>
 	</div>
 </section>
 

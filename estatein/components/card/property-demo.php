@@ -10,7 +10,10 @@ if ( empty( $p ) ) {
 	<span class="pcard__media" aria-hidden="true"><span class="pcard__placeholder"></span></span>
 	<div class="pcard__body">
 		<h3 class="pcard__title"><?php echo esc_html( $p['title'] ); ?></h3>
-		<p class="pcard__desc"><?php echo esc_html( $p['desc'] ); ?></p>
+		<p class="pcard__desc">
+			<?php echo esc_html( $p['desc'] ); ?>
+			<a class="pcard__more" href="<?php echo esc_url( home_url( '/properties/' ) ); ?>"><?php esc_html_e( 'Read More', 'estatein' ); ?></a>
+		</p>
 
 		<ul class="pcard__tags">
 			<li><?php estatein_icon( 'bed' ); ?><?php echo esc_html( $p['beds'] . '-Bedroom' ); ?></li>
@@ -27,7 +30,7 @@ if ( empty( $p ) ) {
 			estatein_component(
 				'button/button',
 				array(
-					'label'     => __( 'View Details', 'estatein' ),
+					'label'     => __( 'View Property Details', 'estatein' ),
 					'url'       => home_url( '/properties/' ),
 					'modifiers' => array( 'sm' ),
 				)
