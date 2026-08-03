@@ -825,16 +825,17 @@ button { font-family: inherit; cursor: pointer; }
 
 .pheader--services { padding-bottom: clamp(40px, 7vw, 70px); }
 
-/* Quick-jump tiles */
-.stiles { border-block: 1px solid var(--c-border); }
-.stiles__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; padding: 0; background: var(--c-border); }
+/* Quick-jump tiles — separate cards, inset within the container. */
+.stiles { padding-block: clamp(24px, 4vw, 40px); }
+.stiles__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .stile {
 	position: relative; display: flex; flex-direction: column; align-items: center;
 	gap: 1rem; padding: 2rem 1.25rem; text-align: center;
-	background: var(--c-bg); color: #fff;
-	transition: background .2s ease;
+	background: var(--c-surface); color: #fff;
+	border: 1px solid var(--c-border); border-radius: var(--radius-lg);
+	transition: border-color .2s ease, background .2s ease;
 }
-.stile:hover { background: var(--c-surface); color: #fff; }
+.stile:hover { border-color: var(--c-border-2); background: var(--c-surface-2); color: #fff; }
 .stile__arrow { position: absolute; top: 1rem; right: 1rem; color: var(--c-muted); }
 .stile:hover .stile__arrow { color: var(--c-purple-100); }
 .stile__arrow svg { width: 18px; height: 18px; }
@@ -893,9 +894,11 @@ button { font-family: inherit; cursor: pointer; }
 .ctile {
 	position: relative; display: flex; flex-direction: column; align-items: center;
 	gap: 1rem; padding: 2rem 1.25rem; text-align: center;
-	background: var(--c-bg); color: #fff; transition: background .2s ease;
+	background: var(--c-surface); color: #fff;
+	border: 1px solid var(--c-border); border-radius: var(--radius-lg);
+	transition: border-color .2s ease, background .2s ease;
 }
-.ctile:hover { background: var(--c-surface); color: #fff; }
+.ctile:hover { border-color: var(--c-border-2); background: var(--c-surface-2); color: #fff; }
 .ctile:hover .stile__arrow { color: var(--c-purple-100); }
 .ctile__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; font-size: .92rem; }
 .ctile__links a { text-decoration: underline; text-underline-offset: 3px; }
