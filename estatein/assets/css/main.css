@@ -446,12 +446,7 @@ button { font-family: inherit; cursor: pointer; }
 .journey__media { order: -1; }
 .journey__content { order: 0; }
 .journey__media { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--c-border); }
-.journey__placeholder {
-	display: block; aspect-ratio: 16 / 11;
-	background:
-		radial-gradient(circle at 65% 45%, rgba(112,59,247,.28), transparent 55%),
-		linear-gradient(160deg, #241d36, #141414);
-}
+.journey__media img { display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; }
 .stats--boxed { gap: 1rem; }
 /* About's stats sit directly under the copy with no divider. */
 .stats--flush { border-top: 0; padding-top: 0; }

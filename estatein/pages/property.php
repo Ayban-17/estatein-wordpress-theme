@@ -17,6 +17,10 @@ while ( have_posts() ) :
 	$images = array();
 	if ( has_post_thumbnail( $property_id ) ) {
 		$images[] = get_the_post_thumbnail_url( $property_id, 'estatein_property_wide' );
+	} else {
+		foreach ( array( 'property-seaside-villa', 'interior-living-light', 'interior-bedroom', 'interior-living-rug', 'interior-living-dining' ) as $slug ) {
+			$images[] = estatein_img( $slug );
+		}
 	}
 	?>
 

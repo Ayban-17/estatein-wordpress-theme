@@ -117,21 +117,25 @@ function estatein_team() {
 		array(
 			array(
 				'name'       => __( 'Max Mitchell', 'estatein' ),
+				'image'      => estatein_img( 'team-max-mitchell' ),
 				'role'       => __( 'Founder', 'estatein' ),
 				'social_url' => '#',
 			),
 			array(
 				'name'       => __( 'Sarah Johnson', 'estatein' ),
+				'image'      => estatein_img( 'team-sarah-johnson' ),
 				'role'       => __( 'Chief Real Estate Officer', 'estatein' ),
 				'social_url' => '#',
 			),
 			array(
 				'name'       => __( 'David Brown', 'estatein' ),
+				'image'      => estatein_img( 'team-david-brown' ),
 				'role'       => __( 'Head of Property Management', 'estatein' ),
 				'social_url' => '#',
 			),
 			array(
 				'name'       => __( 'Michael Turner', 'estatein' ),
+				'image'      => estatein_img( 'team-michael-turner' ),
 				'role'       => __( 'Legal Counsel', 'estatein' ),
 				'social_url' => '#',
 			),

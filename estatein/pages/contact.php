@@ -90,8 +90,12 @@ get_header();
 		estatein_component(
 			'gallery/mosaic',
 			array(
-				'title' => __( 'Explore Estatein\'s World', 'estatein' ),
-				'body'  => __( 'Step inside the world of Estatein, where professionalism meets warmth, and expertise meets passion. Our gallery offers a glimpse into our team and workspaces, inviting you to get to know us better.', 'estatein' ),
+				'title'  => __( 'Explore Estatein\'s World', 'estatein' ),
+				'body'   => __( 'Step inside the world of Estatein, where professionalism meets warmth, and expertise meets passion. Our gallery offers a glimpse into our team and workspaces, inviting you to get to know us better.', 'estatein' ),
+				'images' => array_map(
+					'estatein_img',
+					array( 'office-desks', 'office-team-standing', 'office-table-overhead', 'office-group-a', 'office-group-b', 'office-handshake' )
+				),
 			)
 		);
 		?>

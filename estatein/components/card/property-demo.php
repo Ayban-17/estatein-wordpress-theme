@@ -7,7 +7,13 @@ if ( empty( $p ) ) {
 }
 ?>
 <article class="pcard">
-	<span class="pcard__media" aria-hidden="true"><span class="pcard__placeholder"></span></span>
+	<span class="pcard__media" aria-hidden="true">
+		<?php if ( ! empty( $p['image'] ) ) : ?>
+			<img src="<?php echo esc_url( estatein_img( $p['image'] ) ); ?>" alt="" loading="lazy">
+		<?php else : ?>
+			<span class="pcard__placeholder"></span>
+		<?php endif; ?>
+	</span>
 	<div class="pcard__body">
 		<h3 class="pcard__title"><?php echo esc_html( $p['title'] ); ?></h3>
 		<p class="pcard__desc">

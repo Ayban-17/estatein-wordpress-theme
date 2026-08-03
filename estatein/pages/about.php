@@ -30,8 +30,8 @@ get_header();
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<div class="journey__media" aria-hidden="true">
-			<span class="journey__placeholder"></span>
+		<div class="journey__media">
+			<img src="<?php echo esc_url( estatein_img( 'about-journey' ) ); ?>" alt="">
 		</div>
 	</div>
 </section>

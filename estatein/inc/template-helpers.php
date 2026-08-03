@@ -31,6 +31,19 @@ function estatein_content_html() {
 }
 
 /**
+ * URL for a bundled theme image (the design assets in assets/images).
+ * Real content should use featured images or ACF; these are the defaults.
+ *
+ * @param string $name File name without extension.
+ * @return string
+ */
+function estatein_img( $name ) {
+	// Cutouts ship as PNG, photographs as JPEG; resolve whichever exists.
+	$ext = file_exists( ESTATEIN_DIR . '/assets/images/' . $name . '.png' ) ? 'png' : 'jpg';
+	return ESTATEIN_URI . '/assets/images/' . $name . '.' . $ext;
+}
+
+/**
  * Output an inline SVG icon by name. Inlining avoids extra HTTP requests and
  * lets icons inherit `currentColor`.
  *
@@ -114,6 +127,7 @@ function estatein_demo_properties() {
 			'baths' => 3,
 			'style' => 'Villa',
 			'price' => '$550,000',
+			'image' => 'property-seaside-villa',
 		),
 		array(
 			'title' => 'Metropolitan Haven',
@@ -122,6 +136,7 @@ function estatein_demo_properties() {
 			'baths' => 2,
 			'style' => 'Villa',
 			'price' => '$550,000',
+			'image' => 'property-metropolitan-haven',
 		),
 		array(
 			'title' => 'Rustic Retreat Cottage',
@@ -130,6 +145,7 @@ function estatein_demo_properties() {
 			'baths' => 3,
 			'style' => 'Villa',
 			'price' => '$550,000',
+			'image' => 'property-rustic-retreat',
 		),
 	);
 }
@@ -147,18 +163,21 @@ function estatein_demo_listings() {
 			'category' => 'Coastal Escapes - Where Waves Beckon',
 			'excerpt'  => 'Wake up to the soothing melody of waves. This beachfront villa offers',
 			'price'    => '$1,250,000',
+			'image'    => estatein_img( 'property-seaside-villa' ),
 		),
 		array(
 			'title'    => 'Metropolitan Haven',
 			'category' => 'Urban Oasis - Life in the Heart of the City',
 			'excerpt'  => 'Immerse yourself in the energy of the city. This modern apartment in the heart',
 			'price'    => '$650,000',
+			'image'    => estatein_img( 'property-metropolitan-haven' ),
 		),
 		array(
 			'title'    => 'Rustic Retreat Cottage',
 			'category' => 'Countryside Charm - Escape to Nature\'s Embrace',
 			'excerpt'  => 'Find tranquility in the countryside. This charming cottage is nestled amidst rolling hills',
 			'price'    => '$350,000',
+			'image'    => estatein_img( 'property-rustic-retreat' ),
 		),
 	);
 }

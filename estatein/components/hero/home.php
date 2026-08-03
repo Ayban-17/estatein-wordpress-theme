@@ -50,11 +50,8 @@ $stats = isset( $args['stats'] ) ? (array) $args['stats'] : estatein_stats();
 				</svg>
 				<span class="hero__badge-arrow"><?php estatein_icon( 'arrow-ne' ); ?></span>
 			</span>
-			<?php if ( ! empty( $args['image'] ) ) : ?>
-				<img class="hero__image" src="<?php echo esc_url( $args['image'] ); ?>" alt="" fetchpriority="high">
-			<?php else : ?>
-				<span class="hero__placeholder" aria-hidden="true"></span>
-			<?php endif; ?>
+			<?php $image = ! empty( $args['image'] ) ? $args['image'] : estatein_img( 'hero-building' ); ?>
+			<img class="hero__image" src="<?php echo esc_url( $image ); ?>" alt="" fetchpriority="high">
 		</div>
 	</div>
 </section>
