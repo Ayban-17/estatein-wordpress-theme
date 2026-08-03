@@ -805,6 +805,72 @@ button { font-family: inherit; cursor: pointer; }
 .fdcard__a { color: var(--c-muted); font-size: .92rem; margin: 0; }
 .fdcard .btn { margin-top: auto; }
 
+/* ============================================== 15e. SERVICES PAGE ======== */
+
+.pheader--services { padding-bottom: clamp(40px, 7vw, 70px); }
+
+/* Quick-jump tiles */
+.stiles { border-block: 1px solid var(--c-border); }
+.stiles__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; padding: 0; background: var(--c-border); }
+.stile {
+	position: relative; display: flex; flex-direction: column; align-items: center;
+	gap: 1rem; padding: 2rem 1.25rem; text-align: center;
+	background: var(--c-bg); color: #fff;
+	transition: background .2s ease;
+}
+.stile:hover { background: var(--c-surface); color: #fff; }
+.stile__arrow { position: absolute; top: 1rem; right: 1rem; color: var(--c-muted); }
+.stile:hover .stile__arrow { color: var(--c-purple-100); }
+.stile__arrow svg { width: 18px; height: 18px; }
+.stile__icon {
+	display: grid; place-items: center; width: 52px; height: 52px;
+	border-radius: 50%; color: var(--c-purple-100);
+	background: radial-gradient(circle at 50% 40%, rgba(112,59,247,.35), transparent 70%);
+	border: 1px solid var(--c-border-2);
+}
+.stile__icon svg { width: 24px; height: 24px; }
+.stile__label { font-size: .95rem; font-weight: 500; }
+
+/* Service category cards */
+.svc-grid { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+.svc {
+	background: var(--c-surface); border: 1px solid var(--c-border);
+	border-radius: var(--radius-lg); padding: 1.5rem;
+}
+.svc__head { display: flex; align-items: center; gap: .85rem; margin-bottom: 1rem; }
+.svc__icon {
+	display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+	border-radius: 50%; color: var(--c-purple-100);
+	background: radial-gradient(circle at 50% 40%, rgba(112,59,247,.4), transparent 70%);
+	border: 1px solid var(--c-border-2);
+}
+.svc__icon svg { width: 22px; height: 22px; }
+.svc__title { font-size: 1.1rem; margin: 0; }
+.svc__body { color: var(--c-muted); font-size: .92rem; margin: 0; }
+
+/* Closing promo panel — the faint diagonal wash echoes the Figma texture. */
+.scta {
+	position: relative; overflow: hidden;
+	background: var(--c-surface); border: 1px solid var(--c-border);
+	border-radius: var(--radius-lg); padding: 1.75rem;
+	display: flex; flex-direction: column; gap: 1.25rem;
+}
+.scta::before {
+	content: ''; position: absolute; inset: 0; pointer-events: none;
+	background: repeating-linear-gradient(135deg, rgba(255,255,255,.022) 0 2px, transparent 2px 14px);
+}
+.scta > * { position: relative; }
+.scta__head { display: flex; flex-direction: column; gap: 1.25rem; }
+.scta__title { font-size: 1.25rem; margin: 0; }
+.scta__body { color: var(--c-muted); font-size: .92rem; margin: 0; }
+.scta .btn { justify-content: center; }
+
+/* Split block (Smart Investments) */
+.svc-split { display: grid; grid-template-columns: 1fr; gap: var(--gap); align-items: start; }
+.svc-split__intro { display: grid; gap: var(--gap); }
+.svc-split__intro .sec-head { margin-bottom: 0; }
+.svc-split__grid { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+
 /* ==================================================== 16. RESPONSIVE ======= */
 @media (min-width: 640px) {
 	.field-row { grid-template-columns: 1fr 1fr; }
@@ -825,6 +891,7 @@ button { font-family: inherit; cursor: pointer; }
 	.gallery__mains { grid-template-columns: repeat(2, 1fr); order: 2; margin-top: 1rem; }
 	.gallery__thumbs { order: 1; margin-top: 0; }
 	.gallery__main:nth-child(n + 2) { display: block; }
+	.svc-split__grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 768px) {
@@ -865,6 +932,15 @@ button { font-family: inherit; cursor: pointer; }
 	.pricing__inner { grid-template-columns: 260px 1fr; }
 	.faqs__head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
 	.faqs__head .btn { width: auto; flex: none; }
+
+	.stiles__grid { grid-template-columns: repeat(4, 1fr); }
+	/* Three cards, then the fourth sits beside a double-width promo panel. */
+	.svc-grid { grid-template-columns: repeat(3, 1fr); }
+	.svc-grid .scta { grid-column: span 2; }
+	.scta--inline .scta__head { flex-direction: row; align-items: center; justify-content: space-between; }
+	.scta .btn { width: auto; }
+	.scta--stacked .btn { align-self: flex-start; }
+	.svc-split { grid-template-columns: 1fr 1.6fr; }
 	.ccard__head { flex-direction: row; align-items: flex-start; justify-content: space-between; }
 	.ccard__head .btn { width: auto; }
 }
