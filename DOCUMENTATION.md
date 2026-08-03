@@ -1,102 +1,151 @@
-# Estatein Theme — Development Documentation
+# Development Documentation
 
-**Assessment:** WordPress Developer trial (Growmodo)
-**Design:** Estatein real-estate template (dark), Figma Community — Produce UI
-**Deliverable:** custom, hand-coded WordPress theme
+**Assessment:** WordPress Developer trial — Growmodo
+**Design:** [Estatein](https://www.figma.com/community/file/1314076616839640516) real-estate template (dark), Produce UI
+**Live:** http://estatein-growmodo.wuaze.com
 
 ---
 
-## 1. Approach & scope
+## 1. Approach
 
-The brief is an explicit 4-hour **stress test** — the goal is to demonstrate quality and good engineering judgment, not to ship every page of the template. I therefore prioritised depth over breadth:
+The brief is an explicit 4-hour stress test that says outright it's unlikely anyone finishes. So the question isn't "how much can I cover" but "what does good work look like under a constraint" — and the answer, for a theme, is architecture first.
 
-1. A solid, reusable **theme architecture** (the part that's expensive to get wrong).
-2. A **pixel-close homepage** — the highest-signal page — with every major section from the design: hero + stats, featured properties, testimonials, FAQ, CTA band, and footer.
-3. **Real WordPress plumbing** a client would actually use: a `Property` custom post type, ACF fields, an archive and single-property template, and a working contact form.
-4. Supporting pages (Contact, Properties archive/single, blog, 404) so navigation is complete.
+I built in this order:
 
-Given more time, the remaining inner pages (About, Services, Property detail gallery) reuse the same components and design tokens already built — they're template-and-content work, not new architecture.
+1. **A component architecture** — the expensive thing to get wrong, and the thing every page then reuses.
+2. **The homepage**, as the highest-signal page.
+3. **Real WordPress plumbing** — custom post types, ACF, working forms — rather than static markup that only looks right.
+4. **The remaining five pages**, which by then were mostly composition.
+5. **Deployment**, then a pass over interaction and link correctness.
 
-## 2. Why a custom theme (not a builder)
+All six Figma pages are built. That went beyond the expected scope, but only because the component layer made pages 3–6 cheap.
 
-The brief asks for a custom theme using HTML/CSS/PHP and WordPress best practices, so no Elementor/Divi. Everything is hand-coded:
+## 2. Why a custom theme
 
-- Templates follow the **WordPress template hierarchy** (`front-page.php`, `archive-{cpt}.php`, `single-{cpt}.php`, `page-templates/`, etc.).
-- Styles and scripts are **properly enqueued** (`wp_enqueue_style/script`) and versioned — never hard-coded in the header.
-- All dynamic output is **escaped** (`esc_html`, `esc_url`, `esc_attr`) and all input **sanitised**; the contact form uses a **nonce** and a **honeypot**.
-- Text is **translation-ready** (`__()`, `esc_html_e()`, text domain `estatein`).
+The brief asks for a custom theme in HTML/CSS/PHP, so no Elementor or Divi, and no starter theme either — Underscores would have brought scaffolding I'd have spent as long deleting as writing.
+
+Everything follows WordPress conventions:
+
+- Templates follow the **template hierarchy** — `front-page.php`, `archive-property.php`, `single-property.php`, page templates
+- Assets are **properly enqueued** with dependencies and versions, never hardcoded into the header
+- All output **escaped**, all input **sanitised**, all forms **nonce-protected**
+- Strings are **translation-ready** under the `estatein` text domain
+
+### The directory structure
+
+The one deliberate deviation is that root templates are one-line delegates:
+
+```php
+<?php
+/** Template hierarchy entry point — delegates to pages/property.php. */
+get_template_part( 'pages/property' );
+```
+
+WordPress demands specific filenames at the theme root. Rather than let that dictate a flat directory of a dozen cryptic files, each root file delegates into `pages/`, and the real work is organised as `layouts/`, `pages/`, `components/`, `inc/`. The hierarchy is satisfied; the codebase stays navigable.
 
 ## 3. Design fidelity
 
-Design tokens were lifted from the Figma into CSS custom properties in `assets/css/main.css`:
+Design tokens were lifted from Figma into CSS custom properties:
 
 | Token | Value |
 |-------|-------|
 | Background | `#141414` |
-| Surface / cards | `#191919` on `#262626` borders |
-| Primary purple | `#703bf7` |
+| Surface | `#191919` on `#262626` borders |
+| Primary | `#703bf7` |
+| Star rating | `#ffe500` |
 | Muted text | `#999999` |
-| Typeface | Urbanist (400–800) |
+| Typeface | Urbanist 400–800 |
 
-The card corner-radii, pill tags, star ratings, gradient hero panels, and the purple radial glow all mirror the source. Icons are **inline SVG** (via `estatein_icon()`) so they inherit `currentColor` and add zero HTTP requests.
+**Getting the assets out proved to be the interesting problem.** Figma renders to a WebGL canvas — the design isn't in the DOM, and the export UI can't be driven by automation. Two different techniques were needed:
 
-## 4. Content management (client-friendly)
+- **Photographs** — Figma fetches them from a signed S3 CDN. I captured the image hashes from the network layer, re-requested signed URLs, and pulled 19 assets down. Converted to JPEG q82 except the two genuine cutouts, taking the set from 6.6 MB to **1.6 MB**.
+- **The logo** — a vector, so it never appeared in the raster set. I'd shipped a hand-drawn diamond as a placeholder and it survived several reviews before being caught. Extracted properly by hooking `URL.createObjectURL` to intercept Figma's SVG export blob.
 
-Three custom post types give a non-technical client a clean editing experience:
+That second one is worth stating plainly: a placeholder I'd introduced early went unverified for a long time because it *looked* plausible. Visual similarity isn't verification.
 
-- **Property** — with a `Property Type` taxonomy and ACF fields (price, bedrooms, bathrooms, style, location, *Show on homepage*).
-- **Testimonial** — body, rating (1–5), client role.
-- **FAQ** — question (title) + answer (editor).
+## 4. Content management
 
-ACF field groups are registered **in PHP** (`inc/acf-fields.php`) so they ship with the theme and stay in version control — no manual admin re-creation on each environment. A safe `estatein_field()` wrapper means the theme still renders if ACF is absent.
+Four custom post types give a non-technical client a clean editing surface: **Property** (with a `property_type` taxonomy), **Testimonial**, **FAQ**, **Team Member**.
 
-The homepage queries featured properties first (`is_featured` meta), then falls back to the latest properties, then to **built-in demo data** — so it never looks empty for a reviewer.
+ACF field groups are registered **in PHP**, not clicked together in the admin. They're version-controlled, they travel with the theme, and there's no manual re-creation per environment. `estatein_field()` wraps `get_field()` with a default so the theme degrades gracefully when ACF is absent.
 
-## 5. Responsiveness
+Every section falls back to on-brand demo content when no posts exist, so a fresh install never looks broken — and a reviewer sees the design immediately.
 
-Mobile-first CSS with three breakpoints (`640 / 768 / 992px`). Grids collapse 3 → 2 → 1 columns; the primary nav becomes an accessible off-canvas drawer (focus-trap-friendly, closes on `Esc`, link tap, or backdrop click). Verified at 375px, 768px, and 1280px.
+Page copy lives in **filterable functions** rather than hardcoded markup, so a developer can override any section without touching a template.
 
-## 6. Accessibility
+## 5. Interaction
 
-- Skip-to-content link, semantic `header/main/footer/nav` landmarks.
-- `aria-expanded` on the menu toggle, `aria-label`s on icon-only controls, `role="img"` + label on star ratings.
-- Visible `:focus-visible` outlines; honeypot field is `aria-hidden`.
-- `prefers-reduced-motion` disables transitions/animations.
-- Colour choices keep body text at/above WCAG AA on the dark surfaces.
+Everything visible is functional:
 
-## 7. Performance & SEO
+- **Card carousels** are native scroll-snap tracks. Touch swipe and trackpad scrolling work *with JavaScript disabled*; the arrows are progressive enhancement on top, and the counter tracks real scroll position.
+- **Property gallery** — thumbnails, dots and arrows all drive the main images, with wraparound.
+- **Office filter tabs** filter by category.
+- **Properties archive** uses **real WordPress pagination** (`<a rel="prev/next">` to `?paged=N`) rather than a JS carousel — it works without JS and search engines can crawl it.
 
-- `add_theme_support('title-tag')` + per-page excerpts for meta context; descriptive `alt` on images.
-- JavaScript enqueued in the **footer**; images use `loading="lazy"`; icons are inline SVG (no icon font).
-- Google Fonts `preconnect` resource hint; a single, cache-busted CSS file.
-- Custom image sizes (`estatein_property`, `estatein_property_wide`) avoid shipping oversized media.
-- Recommended production add-ons (documented, not bundled): a caching plugin and an SEO plugin (Rank Math / Yoast) — the theme's clean markup is ready for them.
+Where there's genuinely nothing to navigate, controls hide rather than sit there dead.
 
-## 8. Testing
+## 6. Responsiveness
 
-- **PHP:** every template passes `php -l` (lint) with zero errors.
-- **Visual:** templates rendered through a lightweight stub harness (stubs WordPress functions, then includes the real `header.php` / `front-page.php` / `footer.php`) and screenshotted at desktop and mobile widths to confirm fidelity before deployment.
-- **Cross-browser:** layout uses well-supported Flexbox/Grid; tested rendering logic in Chromium. Recommended manual pass in Firefox/Safari/Edge on deploy.
+Mobile-first, three breakpoints (640 / 768 / 992px). Verified at 375, 768 and 1280px against the Figma's own mobile frames — which caught several things desktop review had missed: the hero image leads on mobile, stats go 2-up with the third spanning, the gallery shows one main image with thumbnails below, and the carousel counter sits between the arrows instead of beside them.
 
-## 9. Deployment (live URL)
+## 7. Accessibility
 
-The brief requires a live, publicly accessible URL (no local setups). Two free paths:
+Skip link and semantic landmarks; `aria-expanded` on the nav toggle, `aria-current` on the active page, `aria-selected` on tabs; visible focus rings; `prefers-reduced-motion` disables transitions and the rotating hero badge. Carousels are natively scrollable, so they're keyboard- and touch-operable regardless of JS.
 
-**Option A — InstaWP (fastest):**
-1. Create a free site at instawp.com (gives an instant public WordPress URL).
-2. In the site's dashboard, upload `estatein/` to `wp-content/themes/` (file manager) or connect the GitHub repo.
-3. Activate the theme, install ACF, add a menu + a Contact page, and flush permalinks.
+## 8. Performance
 
-**Option B — InfinityFree:**
-1. Create a free hosting account + subdomain; install WordPress from the control panel (Softaculous).
-2. Upload the theme folder via the File Manager or FTP to `wp-content/themes/estatein`.
-3. Activate and configure as in the README.
+One versioned CSS file; JS deferred to the footer. Icons are inline SVG — no icon font, no extra requests, and they inherit `currentColor`. Images are lazy-loaded below the fold with `fetchpriority="high"` on the hero. Custom image sizes prevent oversized media.
 
-After deploying, add the live URL to the top of `README.md` and to the assessment submission box, alongside the GitHub repo link and this document.
+## 9. Testing
 
-## 10. What I'd do next (with more time)
+- **PHP** — all 63 files pass `php -l`
+- **JS** — passes `node --check`
+- **Rendering** — I built a stub harness that mocks the WordPress API and renders the real templates to static HTML, so every page could be screenshotted and diffed against the Figma before deploying. All 10 templates render with zero warnings.
+- **Interaction** — carousels, gallery, tabs and link integrity were verified by driving them in a browser and asserting state, not by eye.
+- **Links** — the live homepage carries **56 theme links, 0 dead, 0 malformed.**
 
-- Build out About, Services and a filterable Properties search (taxonomy + query args).
-- Add a property image **gallery** (ACF gallery field) and map embed on single properties.
-- Wire the newsletter form to a provider and add server-side + JS validation messaging.
-- Add automated checks (PHPCS with the WordPress ruleset) in CI.
+### Bugs this testing caught
+
+Worth listing, because several were invisible to visual review:
+
+| Bug | Consequence |
+|-----|-------------|
+| `overflow-x: hidden` on `body` | Made body the scroll container, breaking `window.scrollTo` and risking sticky/vh quirks. Fixed with `overflow-x: clip`. |
+| Carousel `order` rules unscoped | Leaked into the property gallery, mis-ordering its controls. |
+| Page count from `scrollWidth` | Inter-card gaps rounded up a phantom page — "01 of 07" for six items. |
+| `.grid--3` fighting the track | Cards compressed instead of paging. |
+| Footer CTA mislabelled | "Explore Properties" linked to `/contact/`. |
+| 18 `href="#"` in the footer | Every footer column link was dead. |
+| `/terms/`, `/privacy/` never created | Linked from the footer and every consent checkbox; both 404'd. |
+| `has_archive => true` | Put the property archive at `/property/`, so links rendered as `?post_type=property`. |
+| Placeholder logo | A hand-drawn diamond shipped as the brand mark. |
+
+## 10. Deployment
+
+Hosted on InfinityFree at **http://estatein-growmodo.wuaze.com**. WordPress installed via Softaculous; theme uploaded and extracted through the file manager; permalinks set to **Post name**; caches purged after each deploy.
+
+Two deployment-specific fixes were needed that never appear in local development:
+
+- **Permalinks defaulted to Plain**, so every pretty URL 404'd until switched to Post name.
+- **The nav menu item had the ugly archive URL baked in**, because the menu was created during first activation before the rewrite rules existed. Menu item URLs are stored, not computed.
+
+## 11. Trade-offs and what I'd do next
+
+**Conscious trade-offs**
+
+- **Demo content ships with the theme.** It makes a fresh install look complete, which matters for review, but a production build would move it behind a one-click importer.
+- **Filterable content functions instead of an options page.** Faster to build and developer-friendly, but a client can't edit page copy without code. An ACF options page is the natural next step.
+- **Carousels are per-page, not infinite.** They scroll what's rendered rather than lazy-loading more.
+
+**Next steps**
+
+- Property search filters currently submit as GET params but don't yet constrain the query — wiring them to `pre_get_posts` is the obvious completion
+- Property image galleries via an ACF gallery field, replacing the bundled fallbacks
+- An options page for contact details and social profiles
+- PHPCS with the WordPress ruleset in CI
+- HTTPS — InfinityFree offers free SSL, worth enabling before this is anything but a demo
+
+**Known limitations**
+
+- The photographs are stock imagery from a CC BY 4.0 community template. Fine for an assessment; a real client site needs licensed images.
+- Social profile links render as non-interactive placeholders until real URLs are supplied via `estatein_social_links`.
