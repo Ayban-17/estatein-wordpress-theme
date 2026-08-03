@@ -23,7 +23,7 @@ $social_url = isset( $args['social_url'] ) ? $args['social_url'] : '';
 	<p class="mcard__role"><?php echo esc_html( $role ); ?></p>
 	<div class="mcard__hello">
 		<span><?php esc_html_e( 'Say Hello', 'estatein' ); ?> &#128075;</span>
-		<a class="mcard__send" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( 'Contact %s', $name ) ); ?>">
+		<a class="mcard__send" href="<?php echo esc_url( estatein_url( 'contact' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( 'Contact %s', $name ) ); ?>">
 			<?php estatein_icon( 'send' ); ?>
 		</a>
 	</div>

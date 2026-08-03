@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Process the enquiry submission and mail it to the site admin.
  */
 function estatein_handle_enquiry_form() {
-	$redirect = wp_get_referer() ? wp_get_referer() : home_url( '/properties/' );
+	$redirect = wp_get_referer() ? wp_get_referer() : estatein_url( 'properties' );
 
 	if ( ! isset( $_POST['estatein_enquiry_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['estatein_enquiry_nonce'] ) ), 'estatein_enquiry' ) ) {
 		wp_safe_redirect( add_query_arg( 'enquiry', 'error', $redirect ) );

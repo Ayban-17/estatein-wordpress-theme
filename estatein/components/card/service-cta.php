@@ -8,7 +8,7 @@
 
 $title  = isset( $args['title'] ) ? $args['title'] : '';
 $body   = isset( $args['body'] ) ? $args['body'] : '';
-$url    = isset( $args['url'] ) ? $args['url'] : home_url( '/contact/' );
+$url    = isset( $args['url'] ) ? $args['url'] : estatein_url( 'contact' );
 $layout = isset( $args['layout'] ) ? $args['layout'] : 'inline';
 
 $button = array(

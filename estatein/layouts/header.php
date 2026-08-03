@@ -20,7 +20,7 @@
 		<p>
 			<span class="topbar__spark" aria-hidden="true"><?php estatein_icon( 'sparkle' ); ?></span>
 			<?php esc_html_e( 'Discover Your Dream Property with Estatein', 'estatein' ); ?>
-			<a href="<?php echo esc_url( home_url( '/properties/' ) ); ?>" class="topbar__link"><?php esc_html_e( 'Learn More', 'estatein' ); ?></a>
+			<a href="<?php echo esc_url( estatein_url( 'properties' ) ); ?>" class="topbar__link"><?php esc_html_e( 'Learn More', 'estatein' ); ?></a>
 		</p>
 		<button type="button" class="topbar__close" aria-label="<?php esc_attr_e( 'Dismiss announcement', 'estatein' ); ?>">
 			<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -63,17 +63,17 @@
 					),
 					array(
 						'label'  => __( 'About Us', 'estatein' ),
-						'url'    => home_url( '/about/' ),
+						'url'    => estatein_url( 'about' ),
 						'active' => is_page( 'about' ),
 					),
 					array(
 						'label'  => __( 'Properties', 'estatein' ),
-						'url'    => $archive ? $archive : home_url( '/properties/' ),
+						'url'    => $archive ? $archive : estatein_url( 'properties' ),
 						'active' => is_post_type_archive( 'property' ) || is_singular( 'property' ),
 					),
 					array(
 						'label'  => __( 'Services', 'estatein' ),
-						'url'    => home_url( '/services/' ),
+						'url'    => estatein_url( 'services' ),
 						'active' => is_page( 'services' ),
 					),
 				);
@@ -99,7 +99,7 @@
 			'button/button',
 			array(
 				'label'   => __( 'Contact Us', 'estatein' ),
-				'url'     => home_url( '/contact/' ),
+				'url'     => estatein_url( 'contact' ),
 				'variant' => is_page_template( 'pages/contact.php' ) ? 'primary' : 'outline',
 				'class'   => 'site-header__cta',
 			)

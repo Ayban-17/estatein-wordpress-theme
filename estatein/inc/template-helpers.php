@@ -31,6 +31,27 @@ function estatein_content_html() {
 }
 
 /**
+ * Resolve a named destination to a URL, so links stay correct if slugs change.
+ *
+ * @param string $key      One of: home, about, services, contact, properties, blog.
+ * @param string $fragment Optional anchor, without the leading hash.
+ * @return string
+ */
+function estatein_url( $key = 'home', $fragment = '' ) {
+	if ( 'properties' === $key ) {
+		$url = get_post_type_archive_link( 'property' );
+		$url = $url ? $url : home_url( '/properties/' );
+	} elseif ( 'home' === $key ) {
+		$url = home_url( '/' );
+	} else {
+		$page = get_page_by_path( $key );
+		$url  = $page ? get_permalink( $page ) : home_url( '/' . $key . '/' );
+	}
+
+	return $fragment ? trailingslashit( $url ) . '#' . $fragment : $url;
+}
+
+/**
  * URL for a bundled theme image (the design assets in assets/images).
  * Real content should use featured images or ACF; these are the defaults.
  *

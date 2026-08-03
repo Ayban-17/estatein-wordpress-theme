@@ -16,7 +16,7 @@ $stats = isset( $args['stats'] ) ? (array) $args['stats'] : estatein_stats();
 					'button/button',
 					array(
 						'label'   => __( 'Learn More', 'estatein' ),
-						'url'     => home_url( '/about/' ),
+						'url'     => estatein_url( 'about' ),
 						'variant' => 'outline',
 					)
 				);
@@ -24,7 +24,7 @@ $stats = isset( $args['stats'] ) ? (array) $args['stats'] : estatein_stats();
 					'button/button',
 					array(
 						'label' => __( 'Browse Properties', 'estatein' ),
-						'url'   => home_url( '/properties/' ),
+						'url'   => estatein_url( 'properties' ),
 					)
 				);
 				?>

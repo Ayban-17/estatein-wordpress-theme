@@ -42,6 +42,24 @@ function estatein_contact_tiles() {
 }
 
 /**
+ * Footer social profiles. Filterable so real accounts can be dropped in
+ * without editing the footer template.
+ *
+ * @return array
+ */
+function estatein_social_links() {
+	return apply_filters(
+		'estatein_social_links',
+		array(
+			'facebook' => array( 'label' => 'Facebook', 'url' => '' ),
+			'linkedin' => array( 'label' => 'LinkedIn', 'url' => '' ),
+			'twitter'  => array( 'label' => 'Twitter', 'url' => '' ),
+			'youtube'  => array( 'label' => 'YouTube', 'url' => '' ),
+		)
+	);
+}
+
+/**
  * Office locations. The `group` key drives the filter tabs.
  *
  * @return array

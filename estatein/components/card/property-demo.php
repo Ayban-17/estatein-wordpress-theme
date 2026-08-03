@@ -18,7 +18,7 @@ if ( empty( $p ) ) {
 		<h3 class="pcard__title"><?php echo esc_html( $p['title'] ); ?></h3>
 		<p class="pcard__desc">
 			<?php echo esc_html( $p['desc'] ); ?>
-			<a class="pcard__more" href="<?php echo esc_url( home_url( '/properties/' ) ); ?>"><?php esc_html_e( 'Read More', 'estatein' ); ?></a>
+			<a class="pcard__more" href="<?php echo esc_url( estatein_url( 'properties' ) ); ?>"><?php esc_html_e( 'Read More', 'estatein' ); ?></a>
 		</p>
 
 		<ul class="pcard__tags">
@@ -37,7 +37,7 @@ if ( empty( $p ) ) {
 				'button/button',
 				array(
 					'label'     => __( 'View Property Details', 'estatein' ),
-					'url'       => home_url( '/properties/' ),
+					'url'       => estatein_url( 'properties' ),
 					'modifiers' => array( 'sm' ),
 				)
 			);

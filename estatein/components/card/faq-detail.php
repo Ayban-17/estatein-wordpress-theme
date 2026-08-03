@@ -3,7 +3,7 @@
 
 $question = isset( $args['question'] ) ? $args['question'] : '';
 $answer   = isset( $args['answer'] ) ? $args['answer'] : '';
-$url      = isset( $args['url'] ) ? $args['url'] : home_url( '/contact/' );
+$url      = isset( $args['url'] ) ? $args['url'] : estatein_url( 'contact' );
 ?>
 <article class="fdcard">
 	<h3 class="fdcard__q"><?php echo esc_html( $question ); ?></h3>

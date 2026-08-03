@@ -8,7 +8,7 @@
 get_header();
 ?>
 
-<section class="section journey">
+<section class="section journey" id="our-journey">
 	<div class="container journey__inner">
 		<div class="journey__content">
 			<?php
@@ -59,7 +59,7 @@ get_header();
 	</div>
 </section>
 
-<section class="section achievements">
+<section class="section achievements" id="achievements">
 	<div class="container">
 		<?php
 		estatein_component(
@@ -80,7 +80,7 @@ get_header();
 	</div>
 </section>
 
-<section class="section process">
+<section class="section process" id="process">
 	<div class="container">
 		<?php
 		estatein_component(
@@ -101,7 +101,7 @@ get_header();
 	</div>
 </section>
 
-<section class="section team">
+<section class="section team" id="team">
 	<div class="container">
 		<?php
 		estatein_component(
@@ -145,7 +145,7 @@ get_header();
 	</div>
 </section>
 
-<section class="section clients">
+<section class="section clients" id="clients">
 	<div class="container">
 		<?php
 		estatein_component(

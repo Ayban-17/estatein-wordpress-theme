@@ -6,7 +6,7 @@ $in_loop = empty( $args );
 $title    = $in_loop ? get_the_title() : ( isset( $args['title'] ) ? $args['title'] : '' );
 $excerpt  = $in_loop ? wp_trim_words( get_the_excerpt(), 14 ) : ( isset( $args['excerpt'] ) ? $args['excerpt'] : '' );
 $price    = $in_loop ? estatein_field( 'price', get_the_ID(), __( 'On request', 'estatein' ) ) : ( isset( $args['price'] ) ? $args['price'] : '' );
-$url      = $in_loop ? get_permalink() : ( isset( $args['url'] ) ? $args['url'] : home_url( '/properties/' ) );
+$url      = $in_loop ? get_permalink() : ( isset( $args['url'] ) ? $args['url'] : estatein_url( 'properties' ) );
 $image    = $in_loop ? get_the_post_thumbnail_url( get_the_ID(), 'estatein_property' ) : ( isset( $args['image'] ) ? $args['image'] : '' );
 $category = isset( $args['category'] ) ? $args['category'] : '';
 

@@ -162,7 +162,7 @@ while ( have_posts() ) :
 					'button/button',
 					array(
 						'label'   => __( 'View All FAQ\'s', 'estatein' ),
-						'url'     => home_url( '/contact/' ),
+						'url'     => estatein_url( 'contact' ),
 						'variant' => 'outline',
 					)
 				);

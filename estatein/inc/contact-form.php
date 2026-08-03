@@ -41,7 +41,7 @@ function estatein_handle_contact_form() {
 	$referral = isset( $_POST['referral_source'] ) ? sanitize_text_field( wp_unslash( $_POST['referral_source'] ) ) : '';
 	$message  = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
 
-	$redirect = wp_get_referer() ? wp_get_referer() : home_url( '/contact/' );
+	$redirect = wp_get_referer() ? wp_get_referer() : estatein_url( 'contact' );
 
 	if ( empty( $name ) || ! is_email( $email ) || empty( $message ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $redirect ) );

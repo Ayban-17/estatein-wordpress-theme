@@ -14,7 +14,7 @@
 			'button/button',
 			array(
 				'label' => __( 'Explore Properties', 'estatein' ),
-				'url'   => home_url( '/contact/' ),
+				'url'   => estatein_url( 'properties' ),
 			)
 		);
 		?>
@@ -59,17 +59,44 @@
 						)
 					);
 				} else {
+					// Each label maps to a real destination, anchored to the
+					// matching section where the page has one.
 					$cols = array(
-						__( 'Home', 'estatein' )       => array( 'Hero Section', 'Features', 'Properties', 'Testimonials', 'FAQ\'s' ),
-						__( 'About Us', 'estatein' )   => array( 'Our Story', 'Our Works', 'How It Works', 'Our Team', 'Our Clients' ),
-						__( 'Properties', 'estatein' ) => array( 'Portfolio', 'Categories' ),
-						__( 'Services', 'estatein' )   => array( 'Valuation Mastery', 'Strategic Marketing', 'Negotiation Wizardry', 'Closing Success', 'Property Management' ),
-						__( 'Contact Us', 'estatein' ) => array( 'Contact Form', 'Our Offices' ),
+						__( 'Home', 'estatein' )       => array(
+							__( 'Hero Section', 'estatein' )        => estatein_url( 'home' ),
+							__( 'Features', 'estatein' )            => estatein_url( 'home', 'featured-properties' ),
+							__( 'Properties', 'estatein' )          => estatein_url( 'properties' ),
+							__( 'Testimonials', 'estatein' )        => estatein_url( 'home', 'testimonials' ),
+							__( 'FAQ\'s', 'estatein' )              => estatein_url( 'home', 'faq' ),
+						),
+						__( 'About Us', 'estatein' )   => array(
+							__( 'Our Story', 'estatein' )           => estatein_url( 'about', 'our-journey' ),
+							__( 'Our Works', 'estatein' )           => estatein_url( 'about', 'achievements' ),
+							__( 'How It Works', 'estatein' )        => estatein_url( 'about', 'process' ),
+							__( 'Our Team', 'estatein' )            => estatein_url( 'about', 'team' ),
+							__( 'Our Clients', 'estatein' )         => estatein_url( 'about', 'clients' ),
+						),
+						__( 'Properties', 'estatein' ) => array(
+							__( 'Portfolio', 'estatein' )           => estatein_url( 'properties' ),
+							__( 'Categories', 'estatein' )          => estatein_url( 'properties' ),
+						),
+						__( 'Services', 'estatein' )   => array(
+							__( 'Valuation Mastery', 'estatein' )    => estatein_url( 'services', 'unlock-property-value' ),
+							__( 'Strategic Marketing', 'estatein' )  => estatein_url( 'services', 'unlock-property-value' ),
+							__( 'Negotiation Wizardry', 'estatein' ) => estatein_url( 'services', 'unlock-property-value' ),
+							__( 'Closing Success', 'estatein' )      => estatein_url( 'services', 'unlock-property-value' ),
+							__( 'Property Management', 'estatein' )  => estatein_url( 'services', 'property-management' ),
+						),
+						__( 'Contact Us', 'estatein' ) => array(
+							__( 'Contact Form', 'estatein' )        => estatein_url( 'contact', 'lets-connect' ),
+							__( 'Our Offices', 'estatein' )         => estatein_url( 'contact', 'office-locations' ),
+						),
 					);
+
 					foreach ( $cols as $heading => $items ) {
 						echo '<div class="footer-col"><h4>' . esc_html( $heading ) . '</h4><ul>';
-						foreach ( $items as $item ) {
-							echo '<li><a href="#">' . esc_html( $item ) . '</a></li>';
+						foreach ( $items as $label => $url ) {
+							printf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
 						}
 						echo '</ul></div>';
 					}
@@ -84,10 +111,19 @@
 				<a href="<?php echo esc_url( home_url( '/terms/' ) ); ?>"><?php esc_html_e( 'Terms & Conditions', 'estatein' ); ?></a>
 			</p>
 			<ul class="social" aria-label="<?php esc_attr_e( 'Social links', 'estatein' ); ?>">
-				<li><a href="#" aria-label="Facebook"><?php estatein_icon( 'facebook' ); ?></a></li>
-				<li><a href="#" aria-label="LinkedIn"><?php estatein_icon( 'linkedin' ); ?></a></li>
-				<li><a href="#" aria-label="Twitter"><?php estatein_icon( 'twitter' ); ?></a></li>
-				<li><a href="#" aria-label="YouTube"><?php estatein_icon( 'youtube' ); ?></a></li>
+				<?php foreach ( estatein_social_links() as $icon => $social ) : ?>
+					<li>
+						<?php if ( ! empty( $social['url'] ) ) : ?>
+							<a href="<?php echo esc_url( $social['url'] ); ?>" aria-label="<?php echo esc_attr( $social['label'] ); ?>" rel="noopener" target="_blank">
+								<?php estatein_icon( $icon ); ?>
+							</a>
+						<?php else : ?>
+							<span class="social__pending" aria-label="<?php echo esc_attr( $social['label'] ); ?>" role="img">
+								<?php estatein_icon( $icon ); ?>
+							</span>
+						<?php endif; ?>
+					</li>
+				<?php endforeach; ?>
 			</ul>
 		</div>
 	</div>

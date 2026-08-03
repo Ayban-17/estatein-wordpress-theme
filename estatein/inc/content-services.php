@@ -17,22 +17,24 @@ function estatein_service_tiles() {
 			array(
 				'icon'  => 'building',
 				'label' => __( 'Find Your Dream Home', 'estatein' ),
-				'url'   => home_url( '/properties/' ),
+				'url'   => estatein_url( 'properties' ),
 			),
+			// Absolute, because these tiles also appear on the homepage where
+			// the target sections don't exist.
 			array(
 				'icon'  => 'wallet',
 				'label' => __( 'Unlock Property Value', 'estatein' ),
-				'url'   => '#unlock-property-value',
+				'url'   => estatein_url( 'services', 'unlock-property-value' ),
 			),
 			array(
 				'icon'  => 'squares',
 				'label' => __( 'Effortless Property Management', 'estatein' ),
-				'url'   => '#property-management',
+				'url'   => estatein_url( 'services', 'property-management' ),
 			),
 			array(
 				'icon'  => 'sun',
 				'label' => __( 'Smart Investments, Informed Decisions', 'estatein' ),
-				'url'   => '#smart-investments',
+				'url'   => estatein_url( 'services', 'smart-investments' ),
 			),
 		)
 	);

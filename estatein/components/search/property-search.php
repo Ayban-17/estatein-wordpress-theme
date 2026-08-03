@@ -3,7 +3,7 @@
 
 $action = get_post_type_archive_link( 'property' );
 if ( ! $action ) {
-	$action = home_url( '/properties/' );
+	$action = estatein_url( 'properties' );
 }
 
 $filters = array(

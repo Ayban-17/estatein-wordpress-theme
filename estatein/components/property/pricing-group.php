@@ -3,7 +3,7 @@
 
 $title = isset( $args['title'] ) ? $args['title'] : '';
 $rows  = isset( $args['rows'] ) ? (array) $args['rows'] : array();
-$url   = isset( $args['url'] ) ? $args['url'] : home_url( '/contact/' );
+$url   = isset( $args['url'] ) ? $args['url'] : estatein_url( 'contact' );
 ?>
 <section class="pricing-group">
 	<header class="pricing-group__head">

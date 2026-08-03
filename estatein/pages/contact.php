@@ -25,7 +25,7 @@ get_header();
 	</div>
 </section>
 
-<section class="section connect">
+<section class="section connect" id="lets-connect">
 	<div class="container">
 		<?php
 		estatein_component(

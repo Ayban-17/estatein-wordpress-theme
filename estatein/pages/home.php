@@ -16,7 +16,7 @@ estatein_component( 'hero/home' );
 	</div>
 </section>
 
-<section class="section properties">
+<section class="section properties" id="featured-properties">
 	<div class="container">
 		<div class="faqs__head">
 			<?php
@@ -32,7 +32,7 @@ estatein_component( 'hero/home' );
 				'button/button',
 				array(
 					'label'   => __( 'View All Properties', 'estatein' ),
-					'url'     => home_url( '/properties/' ),
+					'url'     => estatein_url( 'properties' ),
 					'variant' => 'outline',
 				)
 			);
@@ -92,7 +92,7 @@ estatein_component( 'hero/home' );
 	</div>
 </section>
 
-<section class="section testimonials">
+<section class="section testimonials" id="testimonials">
 	<div class="container">
 		<div class="faqs__head">
 			<?php
@@ -108,7 +108,7 @@ estatein_component( 'hero/home' );
 				'button/button',
 				array(
 					'label'   => __( 'View All Testimonials', 'estatein' ),
-					'url'     => home_url( '/about/' ),
+					'url'     => estatein_url( 'about' ),
 					'variant' => 'outline',
 				)
 			);
@@ -173,7 +173,7 @@ estatein_component( 'hero/home' );
 	</div>
 </section>
 
-<section class="section faq">
+<section class="section faq" id="faq">
 	<div class="container">
 		<div class="faqs__head">
 			<?php
@@ -189,7 +189,7 @@ estatein_component( 'hero/home' );
 				'button/button',
 				array(
 					'label'   => __( 'View All FAQ\'s', 'estatein' ),
-					'url'     => home_url( '/contact/' ),
+					'url'     => estatein_url( 'contact' ),
 					'variant' => 'outline',
 				)
 			);

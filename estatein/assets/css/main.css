@@ -398,12 +398,14 @@ button { font-family: inherit; cursor: pointer; }
 	text-align: center;
 }
 .social { display: flex; gap: .5rem; }
-.social a {
+.social a, .social__pending {
 	display: grid; place-items: center; width: 40px; height: 40px;
 	border: 1px solid var(--c-border-2); border-radius: 50%;
 	background: var(--c-bg); color: var(--c-muted);
 }
 .social a:hover { border-color: var(--c-purple); color: #fff; }
+/* No profile configured yet — shown, but not a dead link. */
+.social__pending { opacity: .55; }
 .social svg { width: 18px; height: 18px; }
 
 .site-footer__legal { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; margin: 0; }
