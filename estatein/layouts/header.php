@@ -53,11 +53,41 @@
 				);
 			} else {
 				// Fallback menu so navigation works before menus are assigned.
+				$archive = get_post_type_archive_link( 'property' );
+
+				$items = array(
+					array(
+						'label'  => __( 'Home', 'estatein' ),
+						'url'    => home_url( '/' ),
+						'active' => is_front_page(),
+					),
+					array(
+						'label'  => __( 'About Us', 'estatein' ),
+						'url'    => home_url( '/about/' ),
+						'active' => is_page( 'about' ),
+					),
+					array(
+						'label'  => __( 'Properties', 'estatein' ),
+						'url'    => $archive ? $archive : home_url( '/properties/' ),
+						'active' => is_post_type_archive( 'property' ) || is_singular( 'property' ),
+					),
+					array(
+						'label'  => __( 'Services', 'estatein' ),
+						'url'    => home_url( '/services/' ),
+						'active' => is_page( 'services' ),
+					),
+				);
+
 				echo '<ul class="menu">';
-				echo '<li><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'estatein' ) . '</a></li>';
-				echo '<li><a href="' . esc_url( home_url( '/about/' ) ) . '">' . esc_html__( 'About Us', 'estatein' ) . '</a></li>';
-				echo '<li><a href="' . esc_url( home_url( '/properties/' ) ) . '">' . esc_html__( 'Properties', 'estatein' ) . '</a></li>';
-				echo '<li><a href="' . esc_url( home_url( '/services/' ) ) . '">' . esc_html__( 'Services', 'estatein' ) . '</a></li>';
+				foreach ( $items as $item ) {
+					printf(
+						'<li class="%1$s"><a href="%2$s"%3$s>%4$s</a></li>',
+						esc_attr( $item['active'] ? 'current-menu-item' : '' ),
+						esc_url( $item['url'] ),
+						$item['active'] ? ' aria-current="page"' : '',
+						esc_html( $item['label'] )
+					);
+				}
 				echo '</ul>';
 			}
 			?>

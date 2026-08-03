@@ -135,11 +135,4 @@ function estatein_register_team_cpt() {
 }
 add_action( 'init', 'estatein_register_team_cpt' );
 
-/**
- * Flush rewrite rules on theme activation so /properties/ works immediately.
- */
-function estatein_rewrite_flush() {
-	estatein_register_property_cpt();
-	flush_rewrite_rules();
-}
-add_action( 'after_switch_theme', 'estatein_rewrite_flush' );
+// Rewrite rules are flushed during first-run setup; see inc/setup-pages.php.
