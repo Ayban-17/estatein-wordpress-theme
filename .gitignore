@@ -13,3 +13,6 @@ wp-content/uploads/
 # Dependencies / build (none required for this theme)
 node_modules/
 vendor/
+
+# Build artifact — the theme source is the repo; the zip is for uploading
+estatein-theme.zip
