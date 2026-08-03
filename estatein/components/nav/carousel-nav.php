@@ -14,6 +14,11 @@ $next_url = isset( $args['next_url'] ) ? $args['next_url'] : '';
 
 // Links when paginating between pages, buttons when scrolling a track.
 $is_links = ( $prev_url || $next_url );
+
+// Nothing to drive: no track to scroll and no other page to link to.
+if ( ! $target && ! $is_links ) {
+	return;
+}
 ?>
 <div class="carousel-nav" <?php echo $target ? 'data-carousel="' . esc_attr( $target ) . '"' : ''; ?>>
 	<p class="carousel-nav__count">
