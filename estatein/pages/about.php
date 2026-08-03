@@ -156,7 +156,7 @@ get_header();
 			)
 		);
 		?>
-		<div class="grid grid--2">
+		<div class="carousel-track carousel-track--2" id="clients-track">
 			<?php
 			foreach ( estatein_clients() as $client ) {
 				estatein_component( 'card/client', $client );
@@ -167,6 +167,7 @@ get_header();
 		estatein_component(
 			'nav/carousel-nav',
 			array(
+				'target'  => '#clients-track',
 				'current' => 1,
 				'total'   => 10,
 			)

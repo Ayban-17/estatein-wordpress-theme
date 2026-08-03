@@ -555,6 +555,26 @@ button { font-family: inherit; cursor: pointer; }
 .ccard__quote-label { display: block; color: var(--c-muted); font-size: .8rem; margin-bottom: .5rem; }
 .ccard__quote p { margin: 0; font-size: .92rem; }
 
+/* Carousel track — a single scrolling row that snaps per card. Swipe and
+   trackpad scrolling work with no JS; the arrows are an enhancement. */
+.carousel-track {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 100%;
+	gap: var(--gap);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	padding-bottom: 4px;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track > * { scroll-snap-align: start; min-width: 0; }
+
+.carousel-nav[hidden] { display: none; }
+.carousel-nav__btn:disabled,
+.carousel-nav__btn.is-disabled { opacity: .35; pointer-events: none; }
+
 /* Carousel counter + arrows (Our Valued Clients) */
 /* Mobile puts an arrow at each end with the counter centred; `display: contents`
    lets the two buttons become direct flex children so they can be split. */
@@ -964,6 +984,8 @@ button { font-family: inherit; cursor: pointer; }
 	.values__grid { grid-template-columns: repeat(2, 1fr); }
 	.stats { grid-template-columns: repeat(3, 1fr); }
 	.stats__item:nth-child(3):last-child { grid-column: auto; }
+	.carousel-track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
+	.carousel-track--2 { grid-auto-columns: calc((100% - var(--gap)) / 2); }
 	.enquiry__grid { grid-template-columns: repeat(2, 1fr); }
 	.enquiry__budget, .enquiry__contact, .enquiry__message { grid-column: 1 / -1; }
 	.enquiry__contact-row { grid-template-columns: 1fr 1fr; }
@@ -988,6 +1010,8 @@ button { font-family: inherit; cursor: pointer; }
 	.grid--3 { grid-template-columns: repeat(3, 1fr); }
 	.grid--4 { grid-template-columns: repeat(4, 1fr); }
 	.grid--2 { grid-template-columns: repeat(2, 1fr); }
+	.carousel-track { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); }
+	.carousel-track--2 { grid-auto-columns: calc((100% - var(--gap)) / 2); }
 	.journey__inner { grid-template-columns: 1fr 1fr; }
 	.journey__media { order: 0; }
 	.values__inner { grid-template-columns: 1fr 1.35fr; }

@@ -147,6 +147,33 @@ function estatein_demo_properties() {
 			'price' => '$550,000',
 			'image' => 'property-rustic-retreat',
 		),
+		array(
+			'title' => 'Modern Luxe Apartment',
+			'desc'  => 'A light-filled 2-bedroom apartment with open-plan living and city access.',
+			'beds'  => 2,
+			'baths' => 2,
+			'style' => 'Apartment',
+			'price' => '$480,000',
+			'image' => 'interior-living-light',
+		),
+		array(
+			'title' => 'Urban Loft Retreat',
+			'desc'  => 'A refined 1-bedroom loft with warm interiors and a private balcony.',
+			'beds'  => 1,
+			'baths' => 1,
+			'style' => 'Loft',
+			'price' => '$395,000',
+			'image' => 'interior-bedroom',
+		),
+		array(
+			'title' => 'Garden View Residence',
+			'desc'  => 'A spacious 3-bedroom residence overlooking landscaped private gardens.',
+			'beds'  => 3,
+			'baths' => 2,
+			'style' => 'Residence',
+			'price' => '$620,000',
+			'image' => 'interior-living-rug',
+		),
 	);
 }
 
@@ -208,6 +235,27 @@ function estatein_demo_testimonials() {
 			'body'   => 'The Estatein team guided us through the entire buying process. Their knowledge and commitment to our needs were impressive. Thank you for your support!',
 			'name'   => 'John Mans',
 			'role'   => 'USA, Nevada',
+			'rating' => 5,
+		),
+		array(
+			'title'  => 'A Seamless Process',
+			'body'   => 'From the first viewing to the final signature, everything was handled with care. We never felt rushed or left in the dark.',
+			'name'   => 'Amelia Hart',
+			'role'   => 'USA, Oregon',
+			'rating' => 5,
+		),
+		array(
+			'title'  => 'Genuinely Helpful',
+			'body'   => 'The team took time to understand exactly what we were after and only showed us places that fit. That saved us weeks.',
+			'name'   => 'Daniel Okoro',
+			'role'   => 'USA, Illinois',
+			'rating' => 5,
+		),
+		array(
+			'title'  => 'Worth Every Penny',
+			'body'   => 'Their valuation was spot on and the sale closed above asking. We would use Estatein again without hesitation.',
+			'name'   => 'Priya Raman',
+			'role'   => 'USA, Washington',
 			'rating' => 5,
 		),
 	);

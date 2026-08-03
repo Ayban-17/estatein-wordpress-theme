@@ -169,7 +169,7 @@ while ( have_posts() ) :
 				?>
 			</div>
 
-			<div class="grid grid--3">
+			<div class="carousel-track" id="property-faq-track">
 				<?php
 				foreach ( estatein_property_faqs() as $faq ) {
 					estatein_component(
@@ -187,6 +187,7 @@ while ( have_posts() ) :
 			estatein_component(
 				'nav/carousel-nav',
 				array(
+					'target'  => '#property-faq-track',
 					'current' => 1,
 					'total'   => 10,
 				)

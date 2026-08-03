@@ -39,12 +39,12 @@ estatein_component( 'hero/home' );
 			?>
 		</div>
 
-		<div class="grid grid--3">
+		<div class="carousel-track" id="featured-track">
 			<?php
 			$featured = new WP_Query(
 				array(
 					'post_type'      => 'property',
-					'posts_per_page' => 3,
+					'posts_per_page' => 6,
 					'meta_query'     => array(
 						array(
 							'key'     => 'is_featured',
@@ -60,7 +60,7 @@ estatein_component( 'hero/home' );
 				$featured = new WP_Query(
 					array(
 						'post_type'      => 'property',
-						'posts_per_page' => 3,
+						'posts_per_page' => 6,
 					)
 				);
 			}
@@ -83,6 +83,7 @@ estatein_component( 'hero/home' );
 		estatein_component(
 			'nav/carousel-nav',
 			array(
+				'target'  => '#featured-track',
 				'current' => 1,
 				'total'   => 60,
 			)
@@ -114,12 +115,12 @@ estatein_component( 'hero/home' );
 			?>
 		</div>
 
-		<div class="grid grid--3">
+		<div class="carousel-track" id="testimonial-track">
 			<?php
 			$t_query = new WP_Query(
 				array(
 					'post_type'      => 'testimonial',
-					'posts_per_page' => 3,
+					'posts_per_page' => 6,
 				)
 			);
 
@@ -163,6 +164,7 @@ estatein_component( 'hero/home' );
 		estatein_component(
 			'nav/carousel-nav',
 			array(
+				'target'  => '#testimonial-track',
 				'current' => 1,
 				'total'   => 10,
 			)
@@ -194,12 +196,12 @@ estatein_component( 'hero/home' );
 			?>
 		</div>
 
-		<div class="grid grid--3">
+		<div class="carousel-track" id="faq-track">
 			<?php
 			$faq_query = new WP_Query(
 				array(
 					'post_type'      => 'faq',
-					'posts_per_page' => 3,
+					'posts_per_page' => 6,
 				)
 			);
 
@@ -233,6 +235,7 @@ estatein_component( 'hero/home' );
 		estatein_component(
 			'nav/carousel-nav',
 			array(
+				'target'  => '#faq-track',
 				'current' => 1,
 				'total'   => 10,
 			)

@@ -168,6 +168,22 @@ function estatein_clients() {
 				'category' => __( 'Retail Space', 'estatein' ),
 				'quote'    => __( 'Estatein\'s ability to identify prime retail locations helped us expand our brand presence. They are a trusted partner in our growth.', 'estatein' ),
 			),
+			array(
+				'name'     => __( 'Harbour & Co.', 'estatein' ),
+				'since'    => '2020',
+				'url'      => '#',
+				'domain'   => __( 'Hospitality', 'estatein' ),
+				'category' => __( 'Boutique Hotels', 'estatein' ),
+				'quote'    => __( 'They sourced two waterfront sites that matched our brief exactly. The market insight they brought was genuinely hard to find elsewhere.', 'estatein' ),
+			),
+			array(
+				'name'     => __( 'Northline Logistics', 'estatein' ),
+				'since'    => '2021',
+				'url'      => '#',
+				'domain'   => __( 'Industrial', 'estatein' ),
+				'category' => __( 'Warehousing', 'estatein' ),
+				'quote'    => __( 'Estatein understood our operational requirements from day one and negotiated terms that gave us room to scale.', 'estatein' ),
+			),
 		)
 	);
 }

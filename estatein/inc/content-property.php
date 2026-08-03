@@ -153,6 +153,18 @@ function estatein_property_faqs() {
 				'q' => __( 'How can I contact an Estatein agent?', 'estatein' ),
 				'a' => __( 'Discover the different ways you can get in touch with our experienced agents.', 'estatein' ),
 			),
+			array(
+				'q' => __( 'Can I schedule a viewing outside office hours?', 'estatein' ),
+				'a' => __( 'Yes. Evening and weekend viewings can be arranged with your agent subject to owner availability.', 'estatein' ),
+			),
+			array(
+				'q' => __( 'Do you help with mortgages and financing?', 'estatein' ),
+				'a' => __( 'We work alongside trusted brokers who can walk you through your options and secure the right terms.', 'estatein' ),
+			),
+			array(
+				'q' => __( 'What fees should I expect as a buyer?', 'estatein' ),
+				'a' => __( 'Every listing includes a full pricing breakdown so you can see transfer tax, legal fees and inspections up front.', 'estatein' ),
+			),
 		)
 	);
 }

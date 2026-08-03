@@ -40,13 +40,18 @@ get_header();
 		</div>
 
 		<?php
+		// Real pagination: the arrows move between archive pages.
 		global $wp_query;
-		$total = have_posts() ? (int) $wp_query->max_num_pages : 10;
+		$paged = max( 1, (int) get_query_var( 'paged' ) );
+		$pages = isset( $wp_query->max_num_pages ) ? max( 1, (int) $wp_query->max_num_pages ) : 1;
+
 		estatein_component(
 			'nav/carousel-nav',
 			array(
-				'current' => max( 1, get_query_var( 'paged' ) ),
-				'total'   => max( 1, $total ),
+				'current'  => $paged,
+				'total'    => $pages,
+				'prev_url' => $paged > 1 ? get_pagenum_link( $paged - 1 ) : '',
+				'next_url' => $paged < $pages ? get_pagenum_link( $paged + 1 ) : '',
 			)
 		);
 		?>
