@@ -72,7 +72,8 @@ function estatein_img( $name ) {
  */
 function estatein_icon( $name ) {
 	$icons = array(
-		'diamond'  => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 22 8.5 12 22 2 8.5 12 2Z" fill="currentColor"/><path d="M2 8.5h20M12 2v20M7 8.5 12 2l5 6.5" stroke="#141414" stroke-width="1" stroke-opacity=".25"/></svg>',
+		// The Estatein brand mark, exported from the Figma source.
+		'diamond'  => '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 48C10.7467 48 0 37.2533 0 24H24V48Z" fill="currentColor"/><path d="M0 0C13.2533 0 24 10.7467 24 24H0V0Z" fill="currentColor"/><path d="M24 48C37.2533 48 48 37.2533 48 24H24V48Z" fill="currentColor"/><path d="M48 24C48 10.7467 37.2533 0 24 0V24H48Z" fill="currentColor"/></svg>',
 		'arrow'    => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 		'bed'      => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M3 18h18M3 18v2M21 18v2M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
 		'bath'     => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3ZM6 12V6a2 2 0 0 1 2-2 2 2 0 0 1 2 2M6 19l-1 2M18 19l1 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
