@@ -33,7 +33,9 @@ function estatein_register_property_cpt() {
 		array(
 			'labels'       => $labels,
 			'public'       => true,
-			'has_archive'  => true,
+			// A string (not true) so the archive lives at /properties/ rather
+			// than defaulting to the post type name.
+			'has_archive'  => 'properties',
 			'menu_icon'    => 'dashicons-admin-home',
 			'menu_position'=> 5,
 			'rewrite'      => array( 'slug' => 'properties' ),
