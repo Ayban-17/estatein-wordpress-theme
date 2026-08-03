@@ -64,12 +64,13 @@
 		</nav>
 
 		<?php
+		// The CTA fills in on the contact page itself, matching the design.
 		estatein_component(
 			'button/button',
 			array(
 				'label'   => __( 'Contact Us', 'estatein' ),
 				'url'     => home_url( '/contact/' ),
-				'variant' => 'outline',
+				'variant' => is_page_template( 'pages/contact.php' ) ? 'primary' : 'outline',
 				'class'   => 'site-header__cta',
 			)
 		);

@@ -66,6 +66,29 @@
 			});
 		}
 
+		// Office location filter tabs.
+		document.querySelectorAll('.ftabs').forEach(function (tabs) {
+			var container = document.querySelector(tabs.dataset.target || '');
+			if (!container) { return; }
+
+			tabs.addEventListener('click', function (e) {
+				var tab = e.target.closest('.ftabs__tab');
+				if (!tab) { return; }
+
+				tabs.querySelectorAll('.ftabs__tab').forEach(function (t) {
+					var active = t === tab;
+					t.classList.toggle('is-active', active);
+					t.setAttribute('aria-selected', active ? 'true' : 'false');
+				});
+
+				var filter = tab.dataset.filter;
+				container.querySelectorAll('[data-group]').forEach(function (item) {
+					var show = filter === 'all' || item.dataset.group === filter;
+					item.hidden = !show;
+				});
+			});
+		});
+
 		// Sticky header subtle elevation once scrolled.
 		var header = document.getElementById('site-header');
 		if (header) {

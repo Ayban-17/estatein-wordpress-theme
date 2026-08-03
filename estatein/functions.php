@@ -122,3 +122,4 @@ require ESTATEIN_DIR . '/inc/enquiry-form.php';
 require ESTATEIN_DIR . '/inc/content-about.php';
 require ESTATEIN_DIR . '/inc/content-property.php';
 require ESTATEIN_DIR . '/inc/content-services.php';
+require ESTATEIN_DIR . '/inc/content-contact.php';
